@@ -757,6 +757,61 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .iso-layer.l2 .lflow rect{stroke:#fff1e0;filter:drop-shadow(0 0 5px #f97316)}
 .iso-layer.l3 .lflow rect{stroke:#ffffff;filter:drop-shadow(0 0 5px #64748b)}
 .iso-layer.l4 .lflow rect{stroke:#fffbe6;filter:drop-shadow(0 0 6px #f59e0b)}
+/* hero polish: mono eyebrow + capability strip */
+.hero .hero-copy .eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.14em;color:#0b5c8a}
+.capstrip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin-top:22px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#3a4256}
+.capstrip span{padding:0 12px;border-left:1px solid rgba(20,30,50,.22)}
+.capstrip span:first-child{padding-left:0;border-left:0}
+/* live pipeline section */
+.runs{padding:90px 0 40px}
+.runs-head{text-align:center;max-width:760px;margin:0 auto 30px}
+.runs-ic{width:46px;height:46px;border-radius:14px;margin:0 auto 18px;display:grid;place-items:center;background:linear-gradient(135deg,#0369a1,#14b8a6);color:#fff;box-shadow:0 12px 26px -12px rgba(3,105,161,.7)}
+.runs-ic svg{width:22px;height:22px}
+.mono-kick{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#0b5c8a;margin-bottom:12px}
+.grad{background:linear-gradient(90deg,#0369a1,#0d9488 60%,#14b8a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.runs-head p{color:var(--muted);margin-top:14px}
+.runs-tabs{display:flex;justify-content:center;margin:0 auto 22px;width:max-content;max-width:100%;padding:5px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);gap:4px}
+.runs-tabs button{font:500 14px var(--body);border:0;background:transparent;color:var(--muted);padding:8px 18px;border-radius:999px;cursor:pointer;transition:all .2s}
+.runs-tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px -3px rgba(0,0,0,.2)}
+.runs-stage{position:relative}
+.runs-stage::before{content:"";position:absolute;inset:-60px -40px;z-index:-1;background:radial-gradient(45% 55% at 30% 50%,rgba(20,184,166,.16),transparent 70%),radial-gradient(40% 50% at 75% 45%,rgba(3,105,161,.14),transparent 70%);pointer-events:none}
+.runs-card{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px -40px rgba(8,47,73,.45);overflow:hidden}
+.runs-tbl{padding:22px 22px 18px;border-right:1px solid var(--line);background-image:radial-gradient(rgba(20,30,50,.07) 1px,transparent 1px);background-size:16px 16px}
+.rt-top,.wf-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.rt-top em{font-style:normal;color:var(--green)}
+.rt-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 92px 112px;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.92);border:1px solid var(--line);margin-bottom:8px;font-size:14px}
+.rt-row.h{background:transparent;border-color:transparent;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-top:0;padding-bottom:4px}
+.rt-row b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-row .src{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-row .n{font-family:var(--mono);font-size:13px;color:var(--ink-2);text-align:right}
+.pill{display:inline-flex;align-items:center;gap:6px;justify-self:start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;transition:background .3s,color .3s}
+.pill.run{background:#eff6ff;color:#1d4ed8}
+.pill.run::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
+.pill.ok{background:#dcfce7;color:#15803d}
+.pill.ok::before{content:"✓"}
+.pill.warn{background:#fef3c7;color:#b45309}
+.pill.warn::before{content:"!"}
+.pill.wait{background:var(--bg-2);color:var(--dim)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.runs-wf{padding:22px 22px 18px;background:linear-gradient(180deg,#fbfaf7,#fff)}
+.wf-rec{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:16px}
+.wf-rec i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#e0f2fe;color:#0369a1;font:600 12px var(--mono);font-style:normal;flex-shrink:0}
+.wf-rec b{display:block;font-size:14px}
+.wf-rec small{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.wf-steps{position:relative;list-style:none;padding-left:0}
+.wf-steps::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.wf-steps::after{content:"";position:absolute;left:13px;top:8px;width:2px;height:var(--fill,0%);max-height:calc(100% - 16px);background:linear-gradient(#0369a1,#14b8a6);transition:height .5s ease}
+.wf-steps li{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0 7px 38px;font-size:14px}
+.wf-steps li::before{content:"";position:absolute;left:7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;border:2px solid var(--line-2);z-index:1;transition:all .3s}
+.wf-steps li.done::before{background:#14b8a6;border-color:#14b8a6}
+.wf-steps li.active::before{border-color:#0369a1;box-shadow:0 0 0 4px rgba(3,105,161,.15)}
+.wf-steps li span{min-width:0}
+.wf-steps li small{display:block;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.wf-more{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:center;margin-top:8px;letter-spacing:.06em}
+.runs-note{text-align:center;font-size:12.5px;color:var(--dim);margin-top:14px}
+@media (max-width:900px){.runs-card{grid-template-columns:1fr}.runs-tbl{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.rt-row{grid-template-columns:minmax(0,1fr) 104px;row-gap:2px}.rt-row .src,.rt-row .n{display:none}.rt-row.h span:nth-child(2),.rt-row.h span:nth-child(3){display:none}.runs-tabs button{padding:8px 12px;font-size:13px}.capstrip{font-size:10.5px}}
+@media (prefers-reduced-motion:reduce){.pill.run::before{animation:none}.wf-steps::after{transition:none}}
 </style>
 </head>
 <body>
@@ -795,6 +850,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
       <div class="hero-cta">
         <a href="mailto:venkatanksykam@gmail.com?subject=Senior%20Data%20Engineer%20opportunity" class="btn btn-dark">Email me</a>
       </div>
+      <div class="capstrip" aria-label="Core platforms"><span>Databricks</span><span>Fabric</span><span>Data Factory</span><span>Delta Lake</span><span>PySpark</span></div>
     </div>
     <div class="hero-visual">
       <div class="hero-bg" aria-hidden="true"><div class="hb-plane"></div><div class="hb-dof"></div></div>
@@ -869,6 +925,39 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </section>
 
 <!-- WHAT I DO -->
+<!-- LIVE PIPELINE -->
+<section class="runs" id="pipeline" aria-label="How a pipeline run looks">
+  <div class="wrap">
+    <div class="runs-head reveal">
+      <div class="runs-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+      <div class="mono-kick">Pipeline run · simulated</div>
+      <h2>Every record earns its way <span class="grad">into Gold</span></h2>
+      <p>The pattern I use on every platform: land it raw, check it hard, quarantine what fails, and publish only what reconciles.</p>
+    </div>
+    <div class="runs-tabs" role="tablist" aria-label="Pipeline type">
+      <button role="tab" aria-selected="true" data-k="stream">Streaming</button>
+      <button role="tab" aria-selected="false" data-k="batch">Batch</button>
+      <button role="tab" aria-selected="false" data-k="mig">Migration</button>
+    </div>
+    <div class="runs-stage">
+      <div class="runs-card" aria-live="off">
+        <div class="runs-tbl">
+          <div class="rt-top"><span>Recent runs</span><em class="rt-sla">● SLA on track</em></div>
+          <div class="rt-row h"><span>Job</span><span>Source</span><span style="text-align:right">Rows</span><span>Status</span></div>
+          <div class="rt-body"></div>
+        </div>
+        <div class="runs-wf">
+          <div class="wf-top"><span>One record, step by step</span><span class="wf-t">0.0s</span></div>
+          <div class="wf-rec"><i class="wf-ic">EV</i><div><b class="wf-name"></b><small class="wf-meta"></small></div></div>
+          <ol class="wf-steps"></ol>
+          <div class="wf-more">··· lineage logged in Unity Catalog ···</div>
+        </div>
+      </div>
+    </div>
+    <p class="runs-note">An illustration of my pipeline pattern, not live client data.</p>
+  </div>
+</section>
+
 <section id="about" style="padding-top:70px">
   <div class="wrap">
     <h2 class="reveal">Data platforms that stay fast<br class="d"> and trustworthy as they grow</h2>
@@ -2097,5 +2186,69 @@ if ('IntersectionObserver' in window) {
 })();
 </script>
 <script>(()=>{const s=document.querySelector('.iso');if(s&&'IntersectionObserver' in window)new IntersectionObserver(([e])=>s.classList.toggle('off',!e.isIntersecting)).observe(s.parentNode);})();</script>
+<script>
+(function(){
+  var sec=document.getElementById('pipeline'); if(!sec) return;
+  var D={
+    stream:{ic:'EV',name:'vehicle_event 8f21c',meta:'Event Hubs · 2M+ events/hr',
+      rows:[['telemetry_bronze_stream','Event Hubs','1.92M','ok'],['telemetry_silver_dq','Bronze Delta','1.91M','ok'],['dq_quarantine','Silver rules','412','warn'],['fleet_kpis_gold','Silver Delta','48.2K','ok']],
+      steps:[['Ingest','Auto Loader · checkpointed'],['Schema check','contract v3 enforced'],['Quality rules','nulls · ranges · dupes'],['MERGE into Silver','Delta · idempotent'],['Publish to Gold','Power BI Direct Lake']]},
+    batch:{ic:'TX',name:'loan_txn 20261205',meta:'ADF · nightly · SCD Type 2',
+      rows:[['core_banking_extract','SQL Server CDC','6.4M','ok'],['customer_dim_scd2','Bronze Delta','1.1M','ok'],['risk_rules_check','Silver rules','37','warn'],['credit_risk_mart','Silver Delta','220K','ok']],
+      steps:[['Extract','ADF · CDC watermark'],['Land in Bronze','raw · append only'],['Validate','data contract · 120 rules'],['SCD Type 2 merge','history preserved'],['Publish mart','governed · RLS applied']]},
+    mig:{ic:'MG',name:'sales_fact (4.2 TB)',meta:'Databricks → Microsoft Fabric',
+      rows:[['export_delta_tables','Databricks','312 tbl','ok'],['row_count_reconcile','Both platforms','0 diff','ok'],['checksum_compare','Both platforms','0 diff','ok'],['semantic_model_swap','Fabric Lakehouse','28 rpt','ok']],
+      steps:[['Snapshot source','Delta time travel'],['Copy to OneLake','shortcuts · parquet'],['Reconcile rows','counts match'],['Checksums','hash per partition'],['Cut over reports','zero rows lost']]}
+  };
+  var body=sec.querySelector('.rt-body'),ol=sec.querySelector('.wf-steps'),tm=sec.querySelector('.wf-t');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur='stream',timers=[],visible=false,loop,tick;
+  var LBL={ok:'Succeeded',warn:'Quarantined',run:'Running',wait:'Queued'};
+  function clear(){timers.forEach(clearTimeout);timers=[];clearTimeout(loop);clearInterval(tick)}
+  function at(ms,f){timers.push(setTimeout(f,ms))}
+  function pill(el,s,txt){el.className='pill '+s;el.textContent=txt||LBL[s]}
+  function render(k){
+    var d=D[k];
+    sec.querySelector('.wf-ic').textContent=d.ic;
+    sec.querySelector('.wf-name').textContent=d.name;
+    sec.querySelector('.wf-meta').textContent=d.meta;
+    body.innerHTML=d.rows.map(function(r){return '<div class="rt-row"><b>'+r[0]+'</b><span class="src">'+r[1]+'</span><span class="n">'+r[2]+'</span><span class="pill wait">Queued</span></div>'}).join('');
+    ol.innerHTML=d.steps.map(function(s){return '<li><span>'+s[0]+'<small>'+s[1]+'</small></span><span class="pill wait">Waiting</span></li>'}).join('');
+    ol.style.setProperty('--fill','0%');
+  }
+  function finalState(k){
+    var d=D[k],ps=body.querySelectorAll('.pill'),li=ol.querySelectorAll('li');
+    d.rows.forEach(function(r,i){pill(ps[i],r[3])});
+    li.forEach(function(l){l.className='done';pill(l.querySelector('.pill'),'ok','Passed')});
+    ol.style.setProperty('--fill','100%');tm.textContent='done';
+  }
+  function play(k){
+    clear();render(k);
+    if(reduce){finalState(k);return}
+    var d=D[k],ps=body.querySelectorAll('.pill'),li=ol.querySelectorAll('li'),t0=performance.now(),n=li.length;
+    tick=setInterval(function(){tm.textContent=((performance.now()-t0)/1000).toFixed(1)+'s'},100);
+    d.rows.forEach(function(r,i){at(250+i*650,function(){pill(ps[i],'run')});at(1500+i*900,function(){pill(ps[i],r[3])})});
+    li.forEach(function(l,i){
+      at(300+i*900,function(){l.className='active';pill(l.querySelector('.pill'),'run','Running')});
+      at(1000+i*900,function(){l.className='done';pill(l.querySelector('.pill'),'ok','Passed');ol.style.setProperty('--fill',(n<2?100:Math.round(i/(n-1)*100))+'%')});
+    });
+    at(1100+n*900,function(){clearInterval(tick)});
+    loop=setTimeout(function(){if(visible) play(cur)},1100+n*900+4500);
+  }
+  sec.querySelectorAll('.runs-tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      sec.querySelectorAll('.runs-tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+      cur=b.dataset.k;play(cur);
+    });
+  });
+  render(cur);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting&&!visible){visible=true;play(cur)}
+      else if(!e.isIntersecting&&visible){visible=false;clear()}
+    })},{threshold:.3}).observe(sec.querySelector('.runs-card'));
+  } else finalState(cur);
+})();
+</script>
 </body>
 </html>
