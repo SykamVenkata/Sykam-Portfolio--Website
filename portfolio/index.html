@@ -812,6 +812,58 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 @media (max-width:900px){.runs-card{grid-template-columns:1fr}.runs-tbl{border-right:0;border-bottom:1px solid var(--line)}}
 @media (max-width:560px){.rt-row{grid-template-columns:minmax(0,1fr) 104px;row-gap:2px}.rt-row .src,.rt-row .n{display:none}.rt-row.h span:nth-child(2),.rt-row.h span:nth-child(3){display:none}.runs-tabs button{padding:8px 12px;font-size:13px}.capstrip{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){.pill.run::before{animation:none}.wf-steps::after{transition:none}}
+/* Duckomo project card */
+.proj.dk{background:linear-gradient(160deg,#fffdf5,#fff8e6);border-color:#f6dfa3}
+.dk-brand{display:flex;align-items:baseline;gap:12px;margin:2px 0 10px}
+.dk-word{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:.02em;background:linear-gradient(90deg,#f97316,#f59e0b 55%,#facc15);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.dk-word sup{font-size:11px;color:#f59e0b;-webkit-text-fill-color:#f59e0b;vertical-align:super}
+.dk-tag{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b45309}
+.dk .proj-points li::before{border-color:#f59e0b}
+.dk-note{font-size:12px;color:var(--dim);margin-top:14px}
+.dk-visual{background:linear-gradient(160deg,#fff7e0,#ffefc7);border-color:#f6dfa3;padding:14px}
+.dk-console{width:100%;max-width:560px;background:#fffdf8;border:1px solid #f1e2bb;border-radius:16px;padding:14px;box-shadow:0 20px 40px -30px rgba(146,64,14,.5)}
+.dk-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#92400e;margin-bottom:12px}
+.dk-live{display:inline-flex;align-items:center;gap:7px}
+.dk-live i{width:7px;height:7px;border-radius:50%;background:#16a34a;animation:dkblink 1.4s ease-in-out infinite}
+@keyframes dkblink{50%{opacity:.25}}
+.dk-flow{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:14px}
+.dk-flow::before{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:repeating-linear-gradient(90deg,#f1c56b 0 6px,transparent 6px 11px)}
+.dk-flow span{position:relative;z-index:1;text-align:center;font-size:11.5px;font-weight:600;color:#3b2f1e;background:#fff;border:1px solid #f1e2bb;border-radius:8px;padding:6px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-flow span:first-child{background:#fde68a;border-color:#f6c453}
+.dk-flow span:last-child{background:#e0f2fe;border-color:#bae6fd;color:#075985}
+.dk-pk{position:absolute;z-index:2;top:50%;left:6%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.18);animation:dkpk 3.6s linear infinite}
+@keyframes dkpk{to{left:94%}}
+.dk-mid{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:stretch}
+.dk-bot{display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#fff;border:1px solid #f1e2bb;border-radius:12px;padding:8px}
+.dk-duck{width:110px;height:auto;overflow:visible}
+.dk-duck .dk-body{transform-origin:60px 90px;transition:transform .5s ease}
+.dk-ll{animation:dkstep .6s ease-in-out infinite alternate}
+.dk-lr{animation:dkstep .6s ease-in-out infinite alternate-reverse}
+@keyframes dkstep{to{transform:translateY(-3px)}}
+.dk-scr{animation:dkscr 1.2s ease-in-out infinite alternate}
+@keyframes dkscr{to{width:30px}}
+.dk-imu{display:grid;gap:2px;width:100%;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.dk-imu span{display:flex;justify-content:space-between}
+.dk-imu b{color:var(--ink-2);font-weight:600}
+.dk-servos{background:#fff;border:1px solid #f1e2bb;border-radius:12px;padding:10px 10px 8px;display:flex;flex-direction:column}
+.dk-sl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.dk-bars{position:relative;flex:1;min-height:110px;display:grid;grid-template-columns:repeat(15,1fr);gap:4px;align-items:end;border-bottom:1px solid #eee}
+.dk-bars::after{content:"";position:absolute;left:0;right:0;bottom:78%;border-top:1px dashed #ef4444;opacity:.6}
+.dk-bars i{display:block;height:var(--h,30%);border-radius:3px 3px 0 0;background:linear-gradient(#fbbf24,#f59e0b);transition:height .6s ease,background .3s}
+.dk-bars i.hot{background:linear-gradient(#f87171,#dc2626)}
+.dk-scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:4px}
+.dk-lim{color:#dc2626}
+.dk-feed{margin-top:12px;display:grid;gap:5px;min-height:84px}
+.dk-feed div{display:flex;gap:8px;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid #f1e2bb;border-radius:8px;padding:5px 9px;animation:dkin .35s ease}
+.dk-feed div time{color:var(--dim)}
+.dk-feed div b{font-weight:600;padding:1px 7px;border-radius:999px;font-size:10.5px}
+.dk-feed .ok b{background:#dcfce7;color:#15803d}
+.dk-feed .warn b{background:#fef3c7;color:#b45309}
+.dk-feed .bad b{background:#fee2e2;color:#b91c1c}
+@keyframes dkin{from{opacity:0;transform:translateY(-6px)}}
+.dk-console.paused *{animation-play-state:paused!important}
+@media (max-width:560px){.dk-hz{display:none}.dk-mid{grid-template-columns:1fr}.dk-bot{flex-direction:row;gap:10px}.dk-duck{width:90px}.dk-flow{grid-template-columns:1.5fr repeat(5,1fr);gap:4px}.dk-flow span{font-size:9.5px;padding:6px 0}.dk-word{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.dk-console *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -1125,10 +1177,63 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <section id="projects" style="padding-top:40px">
   <div class="wrap">
     <h2 class="reveal">Open-source projects</h2>
-    <p class="sub reveal">Real, runnable code you can read today, built the way I build production pipelines. Each one has a 60-second walkthrough.</p>
+    <p class="sub reveal">Real, runnable code you can read today, built the way I build production pipelines.</p>
+    <article class="proj dk reveal" id="duckomo">
+      <div class="proj-text">
+        <div class="eyebrow">New · Robotics + streaming Lakehouse</div>
+        <div class="dk-brand" aria-hidden="true"><span class="dk-word">DUCKOMO<sup>™</sup></span><span class="dk-tag">The robot duck</span></div>
+        <h3>Duckomo: a realtime Lakehouse for a walking robot duck</h3>
+        <p>Duckomo is my Hiwonder WonderDuck, a walking robot with 15 servos and an IMU. Every frame its control runtime produces (joint positions, servo temperatures and currents, orientation, odometry, fall state) is captured at the edge, streamed through MQTT and Kafka, and modelled into Bronze, Silver and Gold Delta tables with data quality checks and live alerts.</p>
+        <ul class="proj-points">
+          <li>Edge publisher adds device id, clock and sequence, and spools to disk so nothing is lost when WiFi drops</li>
+          <li>The simulator speaks the robot's own JSON format, so going live changes one command</li>
+          <li>Bronze keeps every line; Silver dedupes on the robot's own clock</li>
+          <li>Live alerts for falls, tilt, servo overheating and low voltage</li>
+          <li>Runs locally with Docker, built to move to Event Hubs, Databricks and Microsoft Fabric with config only</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">MQTT</span><span class="chip">Kafka</span><span class="chip">Spark Structured Streaming</span><span class="chip">Delta Lake</span><span class="chip">Docker</span><span class="chip">Terraform</span><span class="chip">Microsoft Fabric</span></div>
+        <div class="proj-btns">
+          <a href="https://github.com/SykamVenkata/wonderduck-realtime-lakehouse" class="btn btn-dark btn-sm" target="_blank" rel="noopener">View code on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://github.com/SykamVenkata/wonderduck-realtime-lakehouse/blob/main/docs/ARCHITECTURE.md" class="btn btn-light btn-sm" target="_blank" rel="noopener">Read the architecture</a>
+        </div>
+        <p class="dk-note">Community project, not affiliated with or endorsed by Hiwonder. WonderDuck is a trademark of Hiwonder.</p>
+      </div>
+      <div class="proj-visual dk-visual">
+        <div class="dk-console" aria-label="Simulated live telemetry from Duckomo">
+          <div class="dk-top"><span class="dk-live"><i></i>Live telemetry · simulated</span><span class="dk-hz">50 Hz</span></div>
+          <div class="dk-flow" aria-hidden="true"><span>Duckomo</span><span>Edge</span><span>MQTT</span><span>Kafka</span><span>Spark</span><span>Delta</span><b class="dk-pk"></b><b class="dk-pk" style="animation-delay:-1.2s"></b><b class="dk-pk" style="animation-delay:-2.4s"></b></div>
+          <div class="dk-mid">
+            <div class="dk-bot">
+              <svg class="dk-duck" viewBox="0 0 120 130" aria-hidden="true">
+                <defs><linearGradient id="dkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#f5a623"/></linearGradient></defs>
+                <ellipse cx="60" cy="124" rx="34" ry="4" fill="rgba(0,0,0,.12)"/>
+                <g class="dk-legs" stroke="#5b6472" stroke-width="5" stroke-linecap="round" fill="none"><path class="dk-ll" d="M48 88 L44 104 L48 118"/><path class="dk-lr" d="M72 88 L76 104 L72 118"/></g>
+                <g fill="#f59e0b"><ellipse cx="46" cy="120" rx="9" ry="4"/><ellipse cx="74" cy="120" rx="9" ry="4"/></g>
+                <g class="dk-body">
+                  <rect x="26" y="52" width="68" height="42" rx="20" fill="url(#dkg)"/>
+                  <rect x="40" y="64" width="40" height="16" rx="5" fill="#2b2f36"/><rect class="dk-scr" x="44" y="68" width="20" height="3" rx="1.5" fill="#34d399"/><rect x="44" y="74" width="30" height="3" rx="1.5" fill="#60a5fa"/>
+                  <circle cx="60" cy="34" r="22" fill="url(#dkg)"/>
+                  <path d="M78 36 Q96 38 92 44 Q84 46 76 42 Z" fill="#f97316"/>
+                  <circle class="dk-eye" cx="66" cy="30" r="4.2" fill="#1f2937"/><circle cx="67.4" cy="28.6" r="1.3" fill="#fff"/>
+                  <path d="M56 12 q4 -8 8 0" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                </g>
+              </svg>
+              <div class="dk-imu"><span>roll <b class="dk-roll">0.0°</b></span><span>pitch <b class="dk-pitch">0.0°</b></span><span>supply <b class="dk-v">7.6 V</b></span></div>
+            </div>
+            <div class="dk-servos">
+              <div class="dk-sl">Servo temp · 15 joints</div>
+              <div class="dk-bars"></div>
+              <div class="dk-scale"><span>30°C</span><span class="dk-lim">65°C limit</span></div>
+            </div>
+          </div>
+          <div class="dk-feed" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+
     <article class="proj reveal">
       <div class="proj-text">
-        <div class="eyebrow">Featured · Streaming Lakehouse</div>
+        <div class="eyebrow">Streaming Lakehouse · Vehicle telemetry</div>
         <h3>Real-time vehicle telemetry Lakehouse</h3>
         <p>A simulated fleet streams readings into Event Hubs. Databricks Structured Streaming lands them in Delta Lake Bronze, Silver and Gold tables with data quality rules, deduplication and late-data handling, Unity Catalog governs access, and Power BI shows the fleet live.</p>
         <ul class="proj-points">
@@ -1620,7 +1725,7 @@ if ('IntersectionObserver' in window) {
       a: 'Azure Databricks, Delta Lake, Microsoft Fabric (OneLake and Fabric Warehouse), Azure Data Factory and Synapse, with Python, PySpark, SQL and dbt. Streaming with Event Hubs and Kafka; governance with Unity Catalog and Purview.',
       acts: [['See all tools', '#skills']] },
     work: { q: 'Show me your best work',
-      a: 'Three highlights: a Databricks-to-Microsoft Fabric production cutover with full data integrity, Power BI queries cut from 18 seconds to under 6, and a streaming Lakehouse handling 2M+ vehicle events an hour. There is also an open-source real-time telemetry Lakehouse on GitHub.',
+      a: 'Three highlights: a Databricks-to-Microsoft Fabric production cutover with full data integrity, Power BI queries cut from 18 seconds to under 6, and a streaming Lakehouse handling 2M+ vehicle events an hour. There are also open-source projects on GitHub, including Duckomo, a realtime Lakehouse for a walking robot duck.',
       acts: [['Case studies', '#work'], ['GitHub project', GITHUB_PROJECT, true]] },
     experience: { q: 'How much experience do you have?',
       a: '8+ years in data engineering. He is currently a Senior Azure Data Engineer building Lakehouse platforms for analytics and AI teams.',
@@ -1633,6 +1738,9 @@ if ('IntersectionObserver' in window) {
     availability: { q: 'Are you open to new roles?',
       a: 'Yes. Narendra is open to new Senior Data Engineer opportunities on teams building data platforms on Azure.',
       acts: [['Get in touch', '#contact']] },
+    duckomo: { q: 'What is Duckomo?',
+      a: 'Duckomo is his robot duck, a 15-servo walking robot. His open-source project streams its live telemetry (servo temperatures, orientation, falls) through MQTT and Kafka into a Bronze, Silver and Gold Delta Lakehouse with live alerts.',
+      acts: [['See the project', '#duckomo'], ['GitHub', 'https://github.com/SykamVenkata/wonderduck-realtime-lakehouse', true]] },
     location: { q: 'Where are you based?', a: 'Dallas-Fort Worth, Texas.' },
     contact: { q: 'How do I reach you?',
       a: `Email ${EMAIL} or connect on LinkedIn. He usually replies quickly.`,
@@ -1640,6 +1748,7 @@ if ('IntersectionObserver' in window) {
   };
   A.contact.a = `Email ${EMAIL} or connect on LinkedIn.`;
   const KEYS = [
+    ['duckomo', /duck|robot|wonder|iot|mqtt/i],
     ['stack', /stack|tool|skill|tech|databricks|azure|fabric|spark|python|sql|dbt|kafka|synapse/i],
     ['work', /project|work|case|github|portfolio|built|example|best/i],
     ['experience', /experience|years|background|role|current|senior/i],
@@ -2248,6 +2357,52 @@ if ('IntersectionObserver' in window) {
       else if(!e.isIntersecting&&visible){visible=false;clear()}
     })},{threshold:.3}).observe(sec.querySelector('.runs-card'));
   } else finalState(cur);
+})();
+</script>
+<script>
+(function(){
+  var c=document.querySelector('.dk-console'); if(!c) return;
+  var bars=c.querySelector('.dk-bars'),feed=c.querySelector('.dk-feed'),body=c.querySelector('.dk-body');
+  var rollEl=c.querySelector('.dk-roll'),pitchEl=c.querySelector('.dk-pitch'),vEl=c.querySelector('.dk-v');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N=15,t=[],els=[],i;
+  for(i=0;i<N;i++){t.push(36+Math.random()*14);var b=document.createElement('i');bars.appendChild(b);els.push(b)}
+  var MIN=30,MAX=75,LIM=65,roll=0,pitch=0,v=7.8,tick=0,timer=null,last={};
+  function hhmmss(){var d=new Date();return d.toTimeString().slice(0,8)}
+  function log(cls,tag,msg){
+    var d=document.createElement('div');d.className=cls;
+    d.innerHTML='<time>'+hhmmss()+'</time><b>'+tag+'</b><span>'+msg+'</span>';
+    feed.insertBefore(d,feed.firstChild);while(feed.children.length>3) feed.removeChild(feed.lastChild);
+  }
+  function fire(key,cls,tag,msg){if(tick-(last[key]||-99)<12) return;last[key]=tick;log(cls,tag,msg)}
+  function draw(){
+    for(var j=0;j<N;j++){var h=(t[j]-MIN)/(MAX-MIN)*100;els[j].style.setProperty('--h',Math.max(6,Math.min(100,h))+'%');els[j].classList.toggle('hot',t[j]>LIM)}
+    body.style.transform='rotate('+roll.toFixed(1)+'deg)';
+    rollEl.textContent=roll.toFixed(1)+'°';pitchEl.textContent=pitch.toFixed(1)+'°';vEl.textContent=v.toFixed(2)+' V';
+  }
+  function step(){
+    tick++;
+    for(var j=0;j<N;j++){
+      var knee=(j%5===2)?0.45:0;
+      t[j]+= (Math.random()-.45)*1.6+knee*0.6;
+      if(t[j]>LIM+4) t[j]-=6;
+      t[j]=Math.max(MIN+2,Math.min(MAX-2,t[j]));
+    }
+    roll=roll*.7+(Math.random()-.5)*14; pitch=pitch*.7+(Math.random()-.5)*10;
+    if(tick%23===0) roll=(Math.random()<.5?-1:1)*(46+Math.random()*6);
+    v=Math.max(6.85,v-0.004-(Math.random()*.004)); if(v<6.95&&Math.random()<.2) v=7.9;
+    draw();
+    var hot=-1;for(var k=0;k<N;k++) if(t[k]>LIM){hot=k;break}
+    if(hot>=0) fire('heat','bad','SERVO_OVERHEAT','joint '+(hot+1)+' at '+t[hot].toFixed(1)+'°C');
+    else if(Math.abs(roll)>45) fire('tilt','warn','TILT_WARNING','roll '+roll.toFixed(1)+'° while standing');
+    else if(v<7.0) fire('volt','warn','LOW_VOLTAGE','supply '+v.toFixed(2)+' V');
+    else if(tick%6===0) log('ok','GOLD','device_health_1m upserted');
+  }
+  draw();log('ok','BRONZE','stream started, offsets committed');
+  if(reduce) return;
+  function start(){if(!timer) timer=setInterval(step,700);c.classList.remove('paused')}
+  function stop(){clearInterval(timer);timer=null;c.classList.add('paused')}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?start():stop()})},{threshold:.2}).observe(c)} else start();
 })();
 </script>
 </body>
