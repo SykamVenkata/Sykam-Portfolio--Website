@@ -592,6 +592,7 @@ footer .logo{color:#fff}
 .vid-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;margin-bottom:10px;font:600 15px var(--body)}
 .vid-close{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer}
 .vid-close:hover{background:rgba(255,255,255,.12)}
+.proj-credit{margin-top:14px;font-size:12.5px;color:#64748b}
 .vid-note{color:rgba(255,255,255,.7);font-size:13px;margin-top:8px}
 /* ===== Accessibility ===== */
 .skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;transition:top .2s}
@@ -1125,7 +1126,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <section id="projects" style="padding-top:40px">
   <div class="wrap">
     <h2 class="reveal">Open-source projects</h2>
-    <p class="sub reveal">Real, runnable code you can read today, built the way I build production pipelines. Each one has a 60-second walkthrough.</p>
+    <p class="sub reveal">Real, runnable code you can read today, built the way I build production pipelines. Each one has a short video walkthrough.</p>
+    <article class="proj reveal" id="duckomo">
+      <div class="proj-text">
+        <div class="eyebrow">New · Robotics meets real time data</div>
+        <h3>Duckomo&#8482;: a robot duck that streams into the Lakehouse</h3>
+        <p>Duckomo is my Hiwonder WonderDuck, a small walking robot duck, and the data source for a real time Lakehouse on Microsoft Fabric. While the physical robot is on its way, its digital twin walks in simulation on a policy I trained, and telemetry in the robot's own format already streams through Kafka into Fabric.</p>
+        <ul class="proj-points">
+          <li>Walking policy trained in MuJoCo with PPO and exported to ONNX</li>
+          <li>Edge publisher with store and forward, so no event is lost when WiFi drops</li>
+          <li>Live on Microsoft Fabric: Eventstream, Eventhouse (KQL) and a Bronze Lakehouse</li>
+          <li>Bronze, Silver and Gold with quality checks and alerts for falls, tilt, overheating and low voltage</li>
+        </ul>
+        <div class="chips"><span class="chip">Microsoft Fabric</span><span class="chip">Eventhouse (KQL)</span><span class="chip">Kafka</span><span class="chip">MQTT</span><span class="chip">Spark</span><span class="chip">Delta Lake</span><span class="chip">MuJoCo</span></div>
+        <div class="proj-btns">
+          <a href="https://github.com/SykamVenkata/wonderduck-realtime-lakehouse" class="btn btn-dark btn-sm" target="_blank" rel="noopener">View code on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://duckomo.com" class="btn btn-light btn-sm" target="_blank" rel="noopener">Visit duckomo.com</a>
+        </div>
+        <p class="proj-credit">WonderDuck model &copy; Hiwonder, CC BY-NC-SA 4.0. Unofficial community project, not affiliated with Hiwonder.</p>
+      </div>
+      <div class="proj-visual pv-media">
+        <button type="button" class="proj-media" data-video="media/duckomo-launch.mp4" data-poster="media/duckomo-poster.jpg" data-title="Duckomo" data-length="launch video" aria-label="Play the Duckomo launch video">
+          <img src="media/duckomo-cover.jpg" width="1200" height="627" loading="lazy" alt="Duckomo, a robot duck that streams its telemetry into the Lakehouse: digital twin, edge, Eventstream, Eventhouse and Lakehouse on Microsoft Fabric">
+          <span class="play-badge"><i aria-hidden="true">▶</i>Watch · 0:20</span>
+        </button>
+      </div>
+    </article>
+
     <article class="proj reveal">
       <div class="proj-text">
         <div class="eyebrow">Featured · Streaming Lakehouse</div>
@@ -1413,7 +1440,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
       <details><summary>How do you get data ready for AI and Copilot?</summary><p>AI agents read data directly, often with nobody checking in between, so the foundations matter more than ever. I focus on governed semantic layers with one definition per metric, certified tables that AI tools are allowed to read, vector embeddings over those definitions, and guardrails that keep sensitive data out. The <a href="#projects">banking and Member 360 projects</a> show both approaches.</p></details>
       <details><summary>Do you handle production support and on-call?</summary><p>Yes. I own what I build in production: CI/CD in Azure DevOps and GitHub Actions, infrastructure as code with Terraform, monitoring and alerting, and on-call support for pipelines running to a 99.9% SLA.</p></details>
       <details><summary>How do you work with analysts, data scientists and business stakeholders?</summary><p>I start from the decision the data needs to support, not the table design. I agree on metric definitions with the business up front, give analysts and data scientists clean, documented tables they can trust, and explain trade-offs in plain language. I've worked this way across 5 Agile teams.</p></details>
-      <details><summary>Can I see examples of your work?</summary><p>Yes. The <a href="#projects">Projects section</a> has three open-source data platforms with code, design decisions and a 60-second walkthrough video for each: a governed banking risk Lakehouse on Azure, a real-time streaming Lakehouse, and a Member 360 on Microsoft Fabric. All are on <a href="https://github.com/SykamVenkata" target="_blank" rel="noopener">GitHub</a>.</p></details>
+      <details><summary>Can I see examples of your work?</summary><p>Yes. The <a href="#projects">Projects section</a> has open-source data platforms with code, design decisions and a short video for each: Duckomo, a robot duck that streams its telemetry into Microsoft Fabric, a governed banking risk Lakehouse on Azure, a real-time streaming Lakehouse, and a Member 360 on Microsoft Fabric. All are on <a href="https://github.com/SykamVenkata" target="_blank" rel="noopener">GitHub</a>.</p></details>
       <details><summary>What's your core stack?</summary><p>Azure Databricks, Delta Lake, Microsoft Fabric (OneLake, Fabric Warehouse), Azure Data Factory, Synapse, Event Hubs and Kafka, with Python, PySpark, SQL and dbt. Governance with Unity Catalog and Purview, and CI/CD with Azure DevOps, GitHub Actions and Terraform.</p></details>
       <details><summary>Which certifications do you hold?</summary><ul class="faq-list"><li>Microsoft Certified: Azure Databricks Data Engineer Associate · <a href="https://learn.microsoft.com/api/credentials/share/en-us/VenkataNarendraKumarSykam/421E7BB96B45509C?sharingId=B52EF99B642CDE7" target="_blank" rel="noopener">verify credential</a></li><li>Microsoft Certified: Fabric Analytics Engineer Associate · <a href="https://learn.microsoft.com/api/credentials/share/en-us/VenkataNarendraKumarSykam-6516/564F30ED952017DC?sharingId=34E5CA03066CA3A1" target="_blank" rel="noopener">verify credential</a></li><li>AWS Certified Data Engineer – Associate · <a href="https://www.credly.com/badges/6b84a1da-97a7-4277-9714-44ab38530326" target="_blank" rel="noopener">verify credential</a></li></ul></details>
       <details><summary>How can I reach you?</summary><p>Email <a href="mailto:venkatanksykam@gmail.com">venkatanksykam@gmail.com</a> or connect on <a href="https://www.linkedin.com/in/venkatanksykam" target="_blank" rel="noopener">LinkedIn</a>.</p></details>
@@ -1447,7 +1474,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
     <div class="foot">
       <div><a href="#top" class="logo" style="display:flex"><span class="mark">NS</span>Narendra Sykam</a><span style="margin-top:14px">Senior Azure Data Engineer<br>Dallas-Fort Worth, TX</span></div>
       <div><h3>Portfolio</h3><a href="#about">About</a><a href="#work">Case studies</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a></div>
-      <div><h3>More</h3><a href="#credentials">Certifications</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+      <div><h3>More</h3><a href="#credentials">Certifications</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="https://duckomo.com" target="_blank" rel="noopener">Duckomo</a></div>
       <div><h3>Connect</h3><a href="mailto:venkatanksykam@gmail.com">Email</a><a href="https://www.linkedin.com/in/venkatanksykam" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/SykamVenkata" target="_blank" rel="noopener">GitHub</a></div>
     </div>
     <div class="copy"><span>© <span id="yr">2026</span> Narendra Sykam</span><span>sykamsolutions.com/portfolio</span></div>
@@ -1620,7 +1647,7 @@ if ('IntersectionObserver' in window) {
       a: 'Azure Databricks, Delta Lake, Microsoft Fabric (OneLake and Fabric Warehouse), Azure Data Factory and Synapse, with Python, PySpark, SQL and dbt. Streaming with Event Hubs and Kafka; governance with Unity Catalog and Purview.',
       acts: [['See all tools', '#skills']] },
     work: { q: 'Show me your best work',
-      a: 'Three highlights: a Databricks-to-Microsoft Fabric production cutover with full data integrity, Power BI queries cut from 18 seconds to under 6, and a streaming Lakehouse handling 2M+ vehicle events an hour. There is also an open-source real-time telemetry Lakehouse on GitHub.',
+      a: 'Three highlights: a Databricks-to-Microsoft Fabric production cutover with full data integrity, Power BI queries cut from 18 seconds to under 6, and a streaming Lakehouse handling 2M+ vehicle events an hour. There is also Duckomo, an open-source robot duck that streams its telemetry into Microsoft Fabric (duckomo.com), plus an open-source real-time telemetry Lakehouse on GitHub.',
       acts: [['Case studies', '#work'], ['GitHub project', GITHUB_PROJECT, true]] },
     experience: { q: 'How much experience do you have?',
       a: '8+ years in data engineering. He is currently a Senior Azure Data Engineer building Lakehouse platforms for analytics and AI teams.',
@@ -2121,7 +2148,8 @@ if ('IntersectionObserver' in window) {
   const close = () => { video.pause(); video.removeAttribute('src'); video.load(); if (dlg.open) dlg.close(); opener && opener.focus(); };
   document.querySelectorAll('[data-video]').forEach(b => b.addEventListener('click', () => {
     opener = b;
-    title.textContent = b.dataset.title + ' · 60-second walkthrough';
+    title.textContent = b.dataset.title + ' · ' + (b.dataset.length || '60-second walkthrough');
+    const note = dlg.querySelector('.vid-note'); if (note) note.hidden = !!b.dataset.length;
     video.poster = b.dataset.poster || '';
     video.src = b.dataset.video;
     if (typeof dlg.showModal === 'function') dlg.showModal(); else { window.open(b.dataset.video, '_blank', 'noopener'); return; }
