@@ -858,6 +858,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .proj-more::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
 .proj.open .proj-more::after{transform:rotate(-135deg) translateY(-1px)}
 .proj-more:hover{text-decoration:underline;text-underline-offset:3px}
+/* Neon cards: effect adapted from "Neon UI animation" by Abhiraj Solanki, Figma Community, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Rebuilt in CSS, colors and motion changed. */
+.callin .callin-grid{gap:14px;border:0;border-radius:0;overflow:visible}
+.callin .callin-grid .ci{--neon:#FF6A1A;position:relative;overflow:hidden;isolation:isolate;border:1px solid rgba(255,255,255,.08)!important;border-radius:18px;background:linear-gradient(180deg,#141a26 0%,#0b0e15 100%)!important;padding:20px 20px 36px;transition:transform .25s ease,box-shadow .25s ease}
+.callin .callin-grid .ci:nth-child(2){--neon:#F2C811}
+.callin .callin-grid .ci:nth-child(3){--neon:#2DD4BF}
+.callin .callin-grid .ci::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-40%;height:72%;z-index:-1;background:radial-gradient(60% 55% at 50% 100%,var(--neon),transparent 70%);opacity:.55;filter:blur(18px);transition:opacity .3s,transform .3s;animation:ciBreath 4.5s ease-in-out infinite}
+.callin .callin-grid .ci::after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--neon),transparent);opacity:.9}
+.callin .callin-grid .ci:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px var(--neon)}
+.callin .callin-grid .ci:hover::before{opacity:.95;transform:translateY(-8%)}
+@keyframes ciBreath{0%,100%{opacity:.5}50%{opacity:.75}}
+.callin .callin-grid .ci b{color:#fff!important}
+.callin .callin-grid .ci p{color:rgba(255,255,255,.72)!important}
+.callin .callin-grid .ci .ci-ic{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14);box-shadow:none!important;color:var(--neon)!important}
+.callin .callin-grid .ci .ci-ic::after{display:none}
+.proj-row .proj{position:relative;transition:transform .25s ease,box-shadow .25s ease}
+.proj-row .proj:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(45,212,191,.45),0 22px 44px -22px rgba(45,212,191,.75)}
+.proj-row .proj .proj-glow{position:absolute;left:12%;right:12%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#2DD4BF,transparent);opacity:0;transition:opacity .25s;pointer-events:none}
+.proj-row .proj:hover .proj-glow{opacity:1}
+@media (prefers-reduced-motion:reduce){.callin .callin-grid .ci::before{animation:none}.callin .callin-grid .ci:hover,.proj-row .proj:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -1252,7 +1271,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
           <text x="14" y="150" class="pa-s">events/hr</text><text x="14" y="134" class="pa-t pa-count" style="font-size:16px">2.1M</text>
         </svg>
       </div>
-    </article>
+    <span class="proj-glow" aria-hidden="true"></span></article>
 
     <article class="proj reveal">
       <div class="proj-text">
@@ -1278,7 +1297,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
         </button>
           <div class="chips pv-chips"><span class="chip">Azure Data Factory</span><span class="chip">Databricks</span><span class="chip">Delta Lake</span><span class="chip">Unity Catalog</span><span class="chip">Azure OpenAI</span><span class="chip">Power BI</span><span class="chip">Terraform</span></div>
       </div>
-    </article>
+    <span class="proj-glow" aria-hidden="true"></span></article>
 
     <article class="proj reveal">
       <div class="proj-text">
@@ -1304,7 +1323,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
         </button>
           <div class="chips pv-chips"><span class="chip">Microsoft Fabric</span><span class="chip">OneLake</span><span class="chip">PySpark</span><span class="chip">dbt</span><span class="chip">MLflow</span><span class="chip">Direct Lake</span><span class="chip">Terraform</span></div>
       </div>
-    </article>
+    <span class="proj-glow" aria-hidden="true"></span></article>
     </div>
 
     <dialog class="vid-modal" aria-label="Project walkthrough video">
@@ -1532,7 +1551,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
       <div><h3>More</h3><a href="#credentials">Certifications</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="https://duckomo.com" target="_blank" rel="noopener">Duckomo™</a></div>
       <div><h3>Connect</h3><a href="mailto:venkatanksykam@gmail.com">Email</a><a href="https://www.linkedin.com/in/vnarendrasykam" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/SykamVenkata" target="_blank" rel="noopener">GitHub</a></div>
     </div>
-    <div class="copy"><span>© <span id="yr">2026</span> Narendra Sykam</span><span>sykamsolutions.com/portfolio</span></div>
+    <div class="copy"><span>© <span id="yr">2026</span> Narendra Sykam</span><span class="credit">Neon card effect adapted from <a href="https://www.figma.com/community/file/1569210817743496688/neon-ui-animation" target="_blank" rel="noopener">Neon UI animation</a> by Abhiraj Solanki, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span><span>sykamsolutions.com/portfolio</span></div>
   </div>
 </footer>
 
