@@ -833,6 +833,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 @media (prefers-reduced-motion:reduce){.nowbuilding::after,.nowbuilding::before,.nb-arrow,.nowbuilding .nb-brand{animation:none}.nowbuilding .w{animation:none;opacity:1;transform:none;filter:none}.nowbuilding .nb-brand{color:#fff;background:none}}
 @media (prefers-reduced-motion:reduce){.nb-dot{animation:none}}
 .nb-go{grid-column:2;color:#7FF0DF;font-weight:600;white-space:nowrap}
+/* tidy pass: tighter rhythm + compact project row */
+#about,#work,#projects,#experience,#skills,#credentials,#faq{padding-top:56px!important;padding-bottom:56px!important}
+.hero{padding-top:40px!important;padding-bottom:56px!important}
+.hero-grid{margin-bottom:28px}
+.hero-visual{height:440px}
+.runs{padding-top:64px!important;padding-bottom:16px!important}
+.contact{padding:84px 0 100px!important}
+.proj-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px;align-items:start}
+.proj-row .proj{display:flex!important;flex-direction:column;margin:0!important}
+.proj-row .proj-visual{order:-1;margin:12px 12px 0!important;padding:10px;align-self:stretch}
+.proj-row .proj-text{padding:16px 18px 18px}
+.proj-row .proj h3{font-size:19px;margin-bottom:8px}
+.proj-row .proj-text>p{font-size:14.5px;line-height:1.55}
+.proj-row .proj-points{margin:12px 0 14px;gap:6px}
+.proj-row .proj-points li{font-size:14px}
+.proj-row .proj-btns{margin-top:12px}
+@media (max-width:960px){.proj-row{grid-template-columns:1fr}}
+@media (max-width:560px){#about,#work,#projects,#experience,#skills,#credentials,#faq{padding-top:40px!important;padding-bottom:40px!important}.contact{padding:64px 0 76px!important}}
 </style>
 </head>
 <body>
@@ -1179,6 +1197,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
         </button>
       </div>
     </article>
+    <div class="proj-row">
 
     <article class="proj reveal">
       <div class="proj-text">
@@ -1276,6 +1295,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
           <div class="chips pv-chips"><span class="chip">Microsoft Fabric</span><span class="chip">OneLake</span><span class="chip">PySpark</span><span class="chip">dbt</span><span class="chip">MLflow</span><span class="chip">Direct Lake</span><span class="chip">Terraform</span></div>
       </div>
     </article>
+    </div>
 
     <dialog class="vid-modal" aria-label="Project walkthrough video">
       <div class="vid-head"><span class="vid-title"></span><button type="button" class="vid-close" aria-label="Close video">×</button></div>
