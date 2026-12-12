@@ -877,6 +877,40 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .proj-row .proj .proj-glow{position:absolute;left:12%;right:12%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#2DD4BF,transparent);opacity:0;transition:opacity .25s;pointer-events:none}
 .proj-row .proj:hover .proj-glow{opacity:1}
 @media (prefers-reduced-motion:reduce){.callin .callin-grid .ci::before{animation:none}.callin .callin-grid .ci:hover,.proj-row .proj:hover{transform:none}}
+/* Layout ideas adapted from "Picto Personal Portfolio" by Templatecookie, Figma Community, CC BY 4.0. Rebuilt in CSS. */
+#pipeline .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+#pipeline .runs-head{text-align:left;margin:0}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:28px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;box-shadow:0 18px 40px -32px rgba(8,47,73,.45);transition:box-shadow .25s}
+.step:nth-child(even){transform:translateY(28px)}
+.step:hover{box-shadow:0 22px 44px -26px rgba(15,165,151,.55)}
+.step-n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;background:rgba(15,165,151,.1);color:#0B7D73;font:700 14px/1 var(--mono);margin-bottom:12px}
+.step b{display:block;font-family:var(--display);font-size:17px;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.step p{font-size:14.5px;line-height:1.55;color:var(--ink-2);margin:0}
+#work .cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px;align-items:start}
+#work .case{display:flex!important;flex-direction:column;padding:0!important;gap:0;border-radius:18px;overflow:hidden}
+#work .case .panel{order:-1;min-height:0!important;height:190px;padding:12px!important;border-radius:0}
+#work .case .panel>*{transform:scale(.78);transform-origin:center}
+#work .case-text{padding:18px 20px 20px!important;order:2}
+#work .case h3{font-size:19px;line-height:1.25}
+#work .case .result{font-size:15px;margin-bottom:8px}
+#work .case:not(.open) dl{display:none}
+#work .case dl{margin-top:10px}
+#work .case .chips{margin-top:12px}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px;max-width:860px}
+.post{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
+.post:hover{transform:translateY(-3px);box-shadow:0 22px 44px -26px rgba(15,165,151,.55)}
+.post-cover{height:150px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:18px 20px;background:linear-gradient(135deg,#0B2F2C,#0B5E57 55%,#0FA597);color:#E6FFFB}
+.post-cover.alt{background:linear-gradient(135deg,#141a26,#1e293b 60%,#0B5E57)}
+.post-kick{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7FF0DF}
+.post-big{font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.post-body{padding:16px 20px 18px;display:grid;gap:6px}
+.post-meta{font-size:12.5px;color:var(--dim)}
+.post-body b{font-family:var(--display);font-size:17px;line-height:1.3;color:var(--ink)}
+.post-go{font-size:14px;font-weight:600;color:#0B7D73}
+#writing{padding-top:56px!important;padding-bottom:56px!important}
+@media (max-width:960px){#pipeline .wrap{grid-template-columns:1fr;gap:24px}#work .cases{grid-template-columns:1fr}}
+@media (max-width:640px){.steps,.posts{grid-template-columns:1fr}.step:nth-child(even){transform:none}.steps{padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -994,31 +1028,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
   <div class="wrap">
     <div class="runs-head reveal">
       <div class="runs-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
-      <div class="mono-kick">Pipeline run · simulated</div>
+      <div class="mono-kick">How I work</div>
       <h2>Every record earns its way <span class="grad">into Gold</span></h2>
       <p>The pattern I use on every platform: land it raw, check it hard, quarantine what fails, and publish only what reconciles.</p>
     </div>
-    <div class="runs-tabs" role="tablist" aria-label="Pipeline type">
-      <button role="tab" aria-selected="true" data-k="stream">Streaming</button>
-      <button role="tab" aria-selected="false" data-k="batch">Batch</button>
-      <button role="tab" aria-selected="false" data-k="mig">Migration</button>
+    <div class="steps">
+      <div class="step reveal"><span class="step-n">01</span><b>Land it raw</b><p>Every source lands as is in Bronze, append only, so nothing is lost and any day can be replayed.</p></div>
+      <div class="step reveal"><span class="step-n">02</span><b>Check it hard</b><p>Silver applies data quality rules, removes duplicates and handles late data before anything moves on.</p></div>
+      <div class="step reveal"><span class="step-n">03</span><b>Quarantine what fails</b><p>Bad rows go to a quarantine table with the reason attached, so they get fixed, not silently dropped.</p></div>
+      <div class="step reveal"><span class="step-n">04</span><b>Publish what reconciles</b><p>Gold goes live only after it reconciles with the source, then serves Power BI and AI.</p></div>
     </div>
-    <div class="runs-stage">
-      <div class="runs-card" aria-live="off">
-        <div class="runs-tbl">
-          <div class="rt-top"><span>Recent runs</span><em class="rt-sla">● SLA on track</em></div>
-          <div class="rt-row h"><span>Job</span><span>Source</span><span style="text-align:right">Rows</span><span>Status</span></div>
-          <div class="rt-body"></div>
-        </div>
-        <div class="runs-wf">
-          <div class="wf-top"><span>One record, step by step</span><span class="wf-t">0.0s</span></div>
-          <div class="wf-rec"><i class="wf-ic">EV</i><div><b class="wf-name"></b><small class="wf-meta"></small></div></div>
-          <ol class="wf-steps"></ol>
-          <div class="wf-more">··· lineage logged in Unity Catalog ···</div>
-        </div>
-      </div>
-    </div>
-    <p class="runs-note">An illustration of my pipeline pattern, not live client data.</p>
   </div>
 </section>
 
@@ -1106,6 +1125,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
           <div class="eyebrow">Case 01 · Financial services</div>
           <h3>Databricks to Microsoft Fabric production migration</h3>
           <div class="result">Cutover with full historical data integrity</div>
+          <button type="button" class="proj-more" data-label="Read case study" aria-expanded="false">Read case study</button>
           <dl>
             <div><dt>Problem</dt><dd>A financial reporting platform had to move off Databricks to Fabric without breaking the Power BI reports the business relied on.</dd></div>
             <div><dt>Approach</dt><dd>Moved legacy datasets into Fabric Lakehouse, Warehouse and OneLake with Fabric Data Pipelines, added CDC from core banking databases, and automated Dev/Test/Prod promotion.</dd></div>
@@ -1134,6 +1154,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
           <div class="eyebrow">Case 02 · Automotive BI</div>
           <h3>Making leadership dashboards fast again</h3>
           <div class="result">Power BI queries from 18s to under 6s</div>
+          <button type="button" class="proj-more" data-label="Read case study" aria-expanded="false">Read case study</button>
           <dl>
             <div><dt>Problem</dt><dd>Power BI semantic models on top of the warehouse took about 18 seconds per query, slowing down the reports leadership checks every day.</dd></div>
             <div><dt>Approach</dt><dd>Profiled the slow queries, then redesigned the serving layer as star-schema fact and dimension tables with SCD Type 1 and 2 in dbt across Azure Synapse and Snowflake.</dd></div>
@@ -1159,6 +1180,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
           <div class="eyebrow">Case 03 · Automotive IoT</div>
           <h3>Streaming Lakehouse for connected&#8209;vehicle telemetry</h3>
           <div class="result">2M+ events per hour at a 99.9% SLA</div>
+          <button type="button" class="proj-more" data-label="Read case study" aria-expanded="false">Read case study</button>
           <dl>
             <div><dt>Problem</dt><dd>Vehicle telemetry had to land reliably and quickly enough to feed analytics and ML, while 5 Agile teams shipped pipelines on the same platform.</dd></div>
             <div><dt>Approach</dt><dd>Built Event Hubs, Kafka and PySpark streaming into Bronze, Silver and Gold Delta tables, with reusable data products, data contracts, Unity Catalog governance, Terraform and multi-stage CI/CD.</dd></div>
@@ -1331,6 +1353,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
       <video controls playsinline preload="none"></video>
       <p class="vid-note">Silent walkthrough with on-screen captions · 60 seconds</p>
     </dialog>
+  </div>
+</section>
+<section id="writing" class="writing">
+  <div class="wrap">
+    <h2 class="reveal">Writing</h2>
+    <p class="sub reveal">Duckumentation, my weekly build notes on LinkedIn.</p>
+    <div class="posts">
+      <a class="post reveal" href="https://www.linkedin.com/pulse/meet-duckomo-robot-duck-streams-lakehouse-narendra-sykam-mtbvc" target="_blank" rel="noopener">
+        <div class="post-cover"><span class="post-kick">Duckumentation · Issue 1</span><span class="post-big">Duckomo™</span></div>
+        <div class="post-body"><div class="post-meta">Dec 10, 2026 · Robotics · Real time data</div><b>Meet Duckomo™, the robot duck that streams into the Lakehouse</b><span class="post-go">Read on LinkedIn →</span></div>
+      </a>
+      <a class="post post-sub reveal" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">
+        <div class="post-cover alt"><span class="post-kick">Weekly build notes</span><span class="post-big">Subscribe</span></div>
+        <div class="post-body"><div class="post-meta">New issue every week</div><b>Follow along as the real robot joins the pipeline</b><span class="post-go">Subscribe to Duckumentation →</span></div>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -1551,7 +1589,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
       <div><h3>More</h3><a href="#credentials">Certifications</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="https://duckomo.com" target="_blank" rel="noopener">Duckomo™</a></div>
       <div><h3>Connect</h3><a href="mailto:venkatanksykam@gmail.com">Email</a><a href="https://www.linkedin.com/in/vnarendrasykam" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/SykamVenkata" target="_blank" rel="noopener">GitHub</a></div>
     </div>
-    <div class="copy"><span>© <span id="yr">2026</span> Narendra Sykam</span><span class="credit">Neon card effect adapted from <a href="https://www.figma.com/community/file/1569210817743496688/neon-ui-animation" target="_blank" rel="noopener">Neon UI animation</a> by Abhiraj Solanki, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span><span>sykamsolutions.com/portfolio</span></div>
+    <div class="copy"><span>© <span id="yr">2026</span> Narendra Sykam</span><span class="credit">Neon card effect adapted from <a href="https://www.figma.com/community/file/1569210817743496688/neon-ui-animation" target="_blank" rel="noopener">Neon UI animation</a> by Abhiraj Solanki, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Layout ideas from <a href="https://www.figma.com/community/file/1170206889562959306/picto-personal-portfolio-free-template-community" target="_blank" rel="noopener">Picto</a> by Templatecookie, CC BY 4.0</span><span>sykamsolutions.com/portfolio</span></div>
   </div>
 </footer>
 
@@ -2284,70 +2322,7 @@ if ('IntersectionObserver' in window) {
 })();
 </script>
 <script>(()=>{const s=document.querySelector('.iso');if(s&&'IntersectionObserver' in window)new IntersectionObserver(([e])=>s.classList.toggle('off',!e.isIntersecting)).observe(s.parentNode);})();</script>
-<script>
-(function(){
-  var sec=document.getElementById('pipeline'); if(!sec) return;
-  var D={
-    stream:{ic:'EV',name:'vehicle_event 8f21c',meta:'Event Hubs · 2M+ events/hr',
-      rows:[['telemetry_bronze_stream','Event Hubs','1.92M','ok'],['telemetry_silver_dq','Bronze Delta','1.91M','ok'],['dq_quarantine','Silver rules','412','warn'],['fleet_kpis_gold','Silver Delta','48.2K','ok']],
-      steps:[['Ingest','Auto Loader · checkpointed'],['Schema check','contract v3 enforced'],['Quality rules','nulls · ranges · dupes'],['MERGE into Silver','Delta · idempotent'],['Publish to Gold','Power BI Direct Lake']]},
-    batch:{ic:'TX',name:'loan_txn 20261205',meta:'ADF · nightly · SCD Type 2',
-      rows:[['core_banking_extract','SQL Server CDC','6.4M','ok'],['customer_dim_scd2','Bronze Delta','1.1M','ok'],['risk_rules_check','Silver rules','37','warn'],['credit_risk_mart','Silver Delta','220K','ok']],
-      steps:[['Extract','ADF · CDC watermark'],['Land in Bronze','raw · append only'],['Validate','data contract · 120 rules'],['SCD Type 2 merge','history preserved'],['Publish mart','governed · RLS applied']]},
-    mig:{ic:'MG',name:'sales_fact (4.2 TB)',meta:'Databricks → Microsoft Fabric',
-      rows:[['export_delta_tables','Databricks','312 tbl','ok'],['row_count_reconcile','Both platforms','0 diff','ok'],['checksum_compare','Both platforms','0 diff','ok'],['semantic_model_swap','Fabric Lakehouse','28 rpt','ok']],
-      steps:[['Snapshot source','Delta time travel'],['Copy to OneLake','shortcuts · parquet'],['Reconcile rows','counts match'],['Checksums','hash per partition'],['Cut over reports','zero rows lost']]}
-  };
-  var body=sec.querySelector('.rt-body'),ol=sec.querySelector('.wf-steps'),tm=sec.querySelector('.wf-t');
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cur='stream',timers=[],visible=false,loop,tick;
-  var LBL={ok:'Succeeded',warn:'Quarantined',run:'Running',wait:'Queued'};
-  function clear(){timers.forEach(clearTimeout);timers=[];clearTimeout(loop);clearInterval(tick)}
-  function at(ms,f){timers.push(setTimeout(f,ms))}
-  function pill(el,s,txt){el.className='pill '+s;el.textContent=txt||LBL[s]}
-  function render(k){
-    var d=D[k];
-    sec.querySelector('.wf-ic').textContent=d.ic;
-    sec.querySelector('.wf-name').textContent=d.name;
-    sec.querySelector('.wf-meta').textContent=d.meta;
-    body.innerHTML=d.rows.map(function(r){return '<div class="rt-row"><b>'+r[0]+'</b><span class="src">'+r[1]+'</span><span class="n">'+r[2]+'</span><span class="pill wait">Queued</span></div>'}).join('');
-    ol.innerHTML=d.steps.map(function(s){return '<li><span>'+s[0]+'<small>'+s[1]+'</small></span><span class="pill wait">Waiting</span></li>'}).join('');
-    ol.style.setProperty('--fill','0%');
-  }
-  function finalState(k){
-    var d=D[k],ps=body.querySelectorAll('.pill'),li=ol.querySelectorAll('li');
-    d.rows.forEach(function(r,i){pill(ps[i],r[3])});
-    li.forEach(function(l){l.className='done';pill(l.querySelector('.pill'),'ok','Passed')});
-    ol.style.setProperty('--fill','100%');tm.textContent='done';
-  }
-  function play(k){
-    clear();render(k);
-    if(reduce){finalState(k);return}
-    var d=D[k],ps=body.querySelectorAll('.pill'),li=ol.querySelectorAll('li'),t0=performance.now(),n=li.length;
-    tick=setInterval(function(){tm.textContent=((performance.now()-t0)/1000).toFixed(1)+'s'},100);
-    d.rows.forEach(function(r,i){at(250+i*650,function(){pill(ps[i],'run')});at(1500+i*900,function(){pill(ps[i],r[3])})});
-    li.forEach(function(l,i){
-      at(300+i*900,function(){l.className='active';pill(l.querySelector('.pill'),'run','Running')});
-      at(1000+i*900,function(){l.className='done';pill(l.querySelector('.pill'),'ok','Passed');ol.style.setProperty('--fill',(n<2?100:Math.round(i/(n-1)*100))+'%')});
-    });
-    at(1100+n*900,function(){clearInterval(tick)});
-    loop=setTimeout(function(){if(visible) play(cur)},1100+n*900+4500);
-  }
-  sec.querySelectorAll('.runs-tabs button').forEach(function(b){
-    b.addEventListener('click',function(){
-      sec.querySelectorAll('.runs-tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
-      cur=b.dataset.k;play(cur);
-    });
-  });
-  render(cur);
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting&&!visible){visible=true;play(cur)}
-      else if(!e.isIntersecting&&visible){visible=false;clear()}
-    })},{threshold:.3}).observe(sec.querySelector('.runs-card'));
-  } else finalState(cur);
-})();
-</script>
-<script>document.querySelectorAll(".proj-more").forEach(function(b){b.addEventListener("click",function(){var a=b.closest(".proj");var o=a.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");b.textContent=o?"Less":"More details";});});</script>
+
+<script>document.querySelectorAll(".proj-more").forEach(function(b){b.addEventListener("click",function(){var a=b.closest(".proj,.case");var o=a.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");b.textContent=o?"Less":(b.dataset.label||"More details");});});</script>
 </body>
 </html>
