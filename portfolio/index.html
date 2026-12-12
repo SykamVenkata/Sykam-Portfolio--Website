@@ -851,6 +851,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .proj-row .proj-btns{margin-top:12px}
 @media (max-width:960px){.proj-row{grid-template-columns:1fr}}
 @media (max-width:560px){#about,#work,#projects,#experience,#skills,#credentials,#faq{padding-top:40px!important;padding-bottom:40px!important}.contact{padding:64px 0 76px!important}}
+.proj-row .proj-text>p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.proj-row .proj:not(.open) .proj-points{display:none}
+.proj-row .proj.open .proj-text>p{display:block;-webkit-line-clamp:unset;overflow:visible}
+.proj-more{background:none;border:0;padding:6px 0;margin:4px 0 2px;font:600 14px/1.2 inherit;font-family:inherit;color:#0B7D73;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.proj-more::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.proj.open .proj-more::after{transform:rotate(-135deg) translateY(-1px)}
+.proj-more:hover{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -1211,6 +1218,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
           <li>Runs on a laptop with one command, tested in CI on every push</li>
         </ul>
         <div class="chips"><span class="chip">PySpark</span><span class="chip">Structured Streaming</span><span class="chip">Delta Lake</span><span class="chip">Event Hubs</span><span class="chip">Unity Catalog</span><span class="chip">Terraform</span><span class="chip">GitHub Actions</span></div>
+        <button type="button" class="proj-more" aria-expanded="false">More details</button>
         <div class="proj-btns">
           <a href="https://github.com/SykamVenkata/realtime-vehicle-telemetry-lakehouse" class="btn btn-dark btn-sm" target="_blank" rel="noopener">View code on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           <a href="https://github.com/SykamVenkata/realtime-vehicle-telemetry-lakehouse/blob/main/docs/design-decisions.md" class="btn btn-light btn-sm" target="_blank" rel="noopener">Read design decisions</a>
@@ -1257,6 +1265,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
           <li>Gold is published only after a BCBS 239-style reconciliation gate</li>
           <li>Governed metrics catalog and an Azure OpenAI index so AI answers match Power BI</li>
         </ul>
+        <button type="button" class="proj-more" aria-expanded="false">More details</button>
         <div class="proj-btns">
           <a href="https://github.com/SykamVenkata/azure-banking-risk-lakehouse" class="btn btn-dark btn-sm" target="_blank" rel="noopener">View code on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           <a href="https://github.com/SykamVenkata/azure-banking-risk-lakehouse/blob/main/docs/design-decisions.md" class="btn btn-light btn-sm" target="_blank" rel="noopener">Read design decisions</a>
@@ -1282,6 +1291,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
           <li>dbt gold layer on Fabric Warehouse and a Direct Lake model with row-level security</li>
           <li>AML monitoring kept out of front-line tools; the copilot gets an allow-list brief</li>
         </ul>
+        <button type="button" class="proj-more" aria-expanded="false">More details</button>
         <div class="proj-btns">
           <a href="https://github.com/SykamVenkata/credit-union-member360-fabric" class="btn btn-dark btn-sm" target="_blank" rel="noopener">View code on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           <a href="https://github.com/SykamVenkata/credit-union-member360-fabric/blob/main/docs/design-decisions.md" class="btn btn-light btn-sm" target="_blank" rel="noopener">Read design decisions</a>
@@ -2319,5 +2329,6 @@ if ('IntersectionObserver' in window) {
   } else finalState(cur);
 })();
 </script>
+<script>document.querySelectorAll(".proj-more").forEach(function(b){b.addEventListener("click",function(){var a=b.closest(".proj");var o=a.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");b.textContent=o?"Less":"More details";});});</script>
 </body>
 </html>
