@@ -813,6 +813,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 @media (max-width:900px){.runs-card{grid-template-columns:1fr}.runs-tbl{border-right:0;border-bottom:1px solid var(--line)}}
 @media (max-width:560px){.rt-row{grid-template-columns:minmax(0,1fr) 104px;row-gap:2px}.rt-row .src,.rt-row .n{display:none}.rt-row.h span:nth-child(2),.rt-row.h span:nth-child(3){display:none}.runs-tabs button{padding:8px 12px;font-size:13px}.capstrip{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){.pill.run::before{animation:none}.wf-steps::after{transition:none}}
+.nowbuilding{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding:10px 14px;border:1px solid rgba(15,165,151,.35);background:rgba(15,165,151,.07);border-radius:12px;color:var(--ink-2);font-size:14px;line-height:1.45;text-decoration:none;max-width:560px;transition:background .18s,border-color .18s}
+.nowbuilding:hover{background:rgba(15,165,151,.13);border-color:#0FA597}
+.nowbuilding b{color:var(--ink)}
+.nb-dot{width:8px;height:8px;border-radius:50%;background:#0FA597;box-shadow:0 0 0 4px rgba(15,165,151,.18);flex:none}
+.nb-go{color:#0B7D73;font-weight:600;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -826,6 +831,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
       <a href="#about">About</a>
       <a href="#work">Case Studies</a>
       <a href="#projects">Projects</a>
+      <a href="#duckomo">Duckomo™</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#faq">FAQ</a>
@@ -852,6 +858,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
         <a href="mailto:venkatanksykam@gmail.com?subject=Senior%20Data%20Engineer%20opportunity" class="btn btn-dark">Email me</a>
       </div>
       <div class="capstrip" aria-label="Core platforms"><span>Databricks</span><span>Fabric</span><span>Data Factory</span><span>Delta Lake</span><span>PySpark</span></div>
+      <a class="nowbuilding" href="#duckomo"><span class="nb-dot" aria-hidden="true"></span><span><b>Now building Duckomo™</b>, a robot duck that streams its data into a Microsoft Fabric Lakehouse</span><span class="nb-go">See the project →</span></a>
     </div>
     <div class="hero-visual">
       <div class="hero-bg" aria-hidden="true"><div class="hb-plane"></div><div class="hb-dof"></div></div>
@@ -1129,7 +1136,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
     <p class="sub reveal">Real, runnable code you can read today, built the way I build production pipelines. Each one has a short video walkthrough.</p>
     <article class="proj reveal" id="duckomo">
       <div class="proj-text">
-        <div class="eyebrow">New · Robotics meets real time data</div>
+        <div class="eyebrow">Featured · Robotics meets real time data</div>
         <h3>Duckomo&#8482;: a robot duck that streams into the Lakehouse</h3>
         <p>Duckomo™ is my Hiwonder WonderDuck, a small walking robot duck, and the data source for a real time Lakehouse on Microsoft Fabric. While the physical robot is on its way, its digital twin walks in simulation on a policy I trained, and telemetry in the robot's own format already streams through Kafka into Fabric.</p>
         <ul class="proj-points">
@@ -1163,7 +1170,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 
     <article class="proj reveal">
       <div class="proj-text">
-        <div class="eyebrow">Featured · Streaming Lakehouse</div>
+        <div class="eyebrow">Streaming Lakehouse</div>
         <h3>Real-time vehicle telemetry Lakehouse</h3>
         <p>A simulated fleet streams readings into Event Hubs. Databricks Structured Streaming lands them in Delta Lake Bronze, Silver and Gold tables with data quality rules, deduplication and late-data handling, Unity Catalog governs access, and Power BI shows the fleet live.</p>
         <ul class="proj-points">
