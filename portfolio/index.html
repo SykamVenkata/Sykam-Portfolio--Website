@@ -890,7 +890,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 #work .cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px;align-items:start}
 #work .case{display:flex!important;flex-direction:column;padding:0!important;gap:0;border-radius:18px;overflow:hidden}
 #work .case .panel{order:-1;min-height:0!important;height:190px;padding:12px!important;border-radius:0}
-#work .case .panel>*{transform:scale(.78);transform-origin:center}
+#work .case .panel{height:200px}
+#work .case .panel>*{transform:scale(.62);transform-origin:center;flex:none}
+#work .case.open .panel{height:auto;min-height:200px!important}
+#work .case.open .panel>*{transform:scale(.85)}
+#pipeline .runs-ic{margin-left:0!important;margin-right:auto!important}
 #work .case-text{padding:18px 20px 20px!important;order:2}
 #work .case h3{font-size:19px;line-height:1.25}
 #work .case .result{font-size:15px;margin-bottom:8px}
