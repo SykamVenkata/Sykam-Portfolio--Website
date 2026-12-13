@@ -1426,6 +1426,12 @@ a.t-band-row:hover .o{filter:saturate(1.3)}
 .cf-dots button[aria-selected="true"]{width:26px;background:#17120e}
 @media (max-width:700px){.cf{padding:34px 0 56px;min-height:0}.cf-stage{height:600px}.cf-card[data-pos="1"],.cf-card[data-pos="-1"]{opacity:.5}.cf-card[data-pos="2"],.cf-card[data-pos="-2"]{opacity:0}.cf-arrow{width:38px;height:38px;font-size:22px}.cf-prev{left:6px}.cf-next{right:6px}.cf-dots{bottom:24px}}
 @media (prefers-reduced-motion:reduce){.cf-bg{animation:none}.cf-card{transition:none}}
+/* education cards fill the gaps between roles */
+.cf-card.cf-edu{background:rgba(255,255,255,.28)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.5px dashed rgba(15,165,151,.55)!important;box-shadow:0 18px 40px -34px rgba(8,47,73,.4)!important}
+.cf-card.cf-edu .t-slide-vis{background:transparent!important}
+.cf-card.cf-edu .t-yr{background:linear-gradient(90deg,#0B7D73,#0FA597);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-edu{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#0B7D73;background:rgba(15,165,151,.12);border:1px solid rgba(15,165,151,.3)}
+.cf-dots button.d-edu{background:transparent!important;border:1.5px solid #0FA597!important}
 </style>
 </head>
 <body>
@@ -1703,42 +1709,63 @@ a.t-band-row:hover .o{filter:saturate(1.3)}
 <section class="t-sec" id="experience">
   <div class="wrap">
     <h2 class="t-title reveal">Where I've Done It</h2>
-    <div class="cf reveal" aria-roledescription="carousel" aria-label="Experience">
+    <div class="cf reveal" aria-roledescription="carousel" aria-label="Experience and education">
       <div class="cf-bg" aria-hidden="true"></div>
-      <div class="cf-stage"><article class="t-slide cf-card" data-i="0" aria-roledescription="slide" aria-label="1 of 6">
+      <div class="cf-stage"><article class="t-slide cf-card" data-i="0" aria-roledescription="slide" aria-label="1 of 9">
           <div class="t-slide-vis"><span class="t-yr">2026</span><span class="t-dt">Jan 2026 – Present</span><span class="t-cur">● Current</span></div>
           <div class="t-slide-txt"><h3>Senior Azure Data Engineer</h3><div class="t-org">Fortune 500 automaker · Frisco, TX</div>
             <ul><li>Building the Azure Lakehouse behind connected-vehicle analytics, ingesting <b class="hl-n">2M+</b> telemetry events per hour into Medallion Delta Lake tables</li><li>Helped 5 Agile teams deploy pipelines <b class="hl-n">40%</b> faster with reusable data products and a modular Lakehouse on Databricks, ADF and Fabric</li><li>Cut Power BI query time from <b class="hl-n">18 seconds</b> to <b class="hl-n">under 6</b> with star schemas and SCD Type 1 and 2 in dbt</li><li>Own 24/7 production support at a <b class="hl-n">99.9%</b> SLA, and reduced Databricks compute spend with auto-scaling, Z-Ordering and compaction</li></ul>
             </div>
-        </article><article class="t-slide cf-card" data-i="1" aria-roledescription="slide" aria-label="2 of 6">
+        </article>
+        <article class="t-slide cf-card" data-i="1" aria-roledescription="slide" aria-label="2 of 9">
           <div class="t-slide-vis"><span class="t-yr">2025</span><span class="t-dt">Jan 2025 – Nov 2025</span></div>
           <div class="t-slide-txt"><h3>Senior Data Engineer</h3><div class="t-org">Financial services client · San Jose, CA</div>
             <ul><li>Led the Databricks-to-Microsoft Fabric production migration and cutover of a financial data platform</li><li>Reduced incremental refresh latency by <b class="hl-n">32%</b> with CDC pipelines from core banking databases</li><li>Scaled ingestion to <b class="hl-n">500K+</b> daily records with Python and Databricks, including vector embeddings for AI workloads</li><li>Fixed recurring nightly Spark memory bottlenecks on multi-terabyte jobs</li></ul>
             </div>
-        </article><article class="t-slide cf-card" data-i="2" aria-roledescription="slide" aria-label="3 of 6">
+        </article>
+        <article class="t-slide cf-card cf-edu" data-i="2" aria-roledescription="slide" aria-label="3 of 9">
+          <div class="t-slide-vis"><span class="t-yr">2023</span><span class="t-dt">2023 – 2024</span><span class="t-edu">Education</span></div>
+          <div class="t-slide-txt"><h3>M.S. Computer Science</h3><div class="t-org">Texas A&amp;M University‑Kingsville · Kingsville, TX</div>
+            <ul><li>Graduate Teaching Assistant for an undergraduate computer science course</li><li>Thesis: ABCD4, a driver drowsiness and lane deviation detection system</li></ul>
+            </div>
+        </article>
+        <article class="t-slide cf-card" data-i="3" aria-roledescription="slide" aria-label="4 of 9">
           <div class="t-slide-vis"><span class="t-yr">2022</span><span class="t-dt">Jun 2022 – Apr 2023</span></div>
           <div class="t-slide-txt"><h3>Azure Data Engineer</h3><div class="t-org">Financial services client · Bengaluru, India</div>
             <ul><li>Reduced warehouse reporting latency by <b class="hl-n">15%</b> by moving legacy transformations into parameterized ADF and Databricks Medallion pipelines</li><li>Improved multi-terabyte query concurrency by tuning Synapse distribution keys, indexing and materialized views</li><li>Cataloged end-to-end lineage in Microsoft Purview for regulatory audits</li></ul>
             </div>
-        </article><article class="t-slide cf-card" data-i="3" aria-roledescription="slide" aria-label="4 of 6">
+        </article>
+        <article class="t-slide cf-card" data-i="4" aria-roledescription="slide" aria-label="5 of 9">
           <div class="t-slide-vis"><span class="t-yr">2020</span><span class="t-dt">Mar 2020 – May 2022</span></div>
           <div class="t-slide-txt"><h3>Risk Data Engineer</h3><div class="t-org">Top US bank · Hyderabad, India</div>
             <ul><li>Increased risk transaction processing throughput by <b class="hl-n">30%</b> by moving legacy batch to Spark and Databricks</li><li>Saved <b class="hl-n">13 hours</b> of manual reconciliation a week with automated data quality validation</li><li>Brought regulatory audit queries down from minutes to seconds with Snowflake and partitioned storage</li></ul>
             </div>
-        </article><article class="t-slide cf-card" data-i="4" aria-roledescription="slide" aria-label="5 of 6">
+        </article>
+        <article class="t-slide cf-card" data-i="5" aria-roledescription="slide" aria-label="6 of 9">
           <div class="t-slide-vis"><span class="t-yr">2018</span><span class="t-dt">Jul 2018 – Mar 2020</span></div>
           <div class="t-slide-txt"><h3>Associate Data Engineer</h3><div class="t-org">Global digital payments platform · Hyderabad, India</div>
             <ul><li>Reduced SQL query latency by <b class="hl-n">20%</b> on payment event logs with real-time Kafka ingestion</li><li>Made daily reports available <b class="hl-n">2 hours</b> earlier by optimizing orchestration across batch jobs</li></ul>
             </div>
-        </article><article class="t-slide cf-card" data-i="5" aria-roledescription="slide" aria-label="6 of 6">
+        </article>
+        <article class="t-slide cf-card cf-edu" data-i="6" aria-roledescription="slide" aria-label="7 of 9">
+          <div class="t-slide-vis"><span class="t-yr">2015</span><span class="t-dt">2015 – 2017</span><span class="t-edu">Education</span></div>
+          <div class="t-slide-txt"><h3>M.Tech Computer Science &amp; Engineering</h3><div class="t-org">Lovely Professional University · India</div>
+            </div>
+        </article>
+        <article class="t-slide cf-card" data-i="7" aria-roledescription="slide" aria-label="8 of 9">
           <div class="t-slide-vis"><span class="t-yr">2013</span><span class="t-dt">Jun 2013 – Jul 2015</span></div>
           <div class="t-slide-txt"><h3>Junior Data Warehouse Engineer</h3><div class="t-org">Major US bank · Hyderabad, India</div>
             <ul><li>Improved reporting query latency by <b class="hl-n">14%</b> by tuning T-SQL, indexing and partitioning in SQL Server, and built SSIS ETL pipelines</li></ul>
             </div>
+        </article>
+        <article class="t-slide cf-card cf-edu" data-i="8" aria-roledescription="slide" aria-label="9 of 9">
+          <div class="t-slide-vis"><span class="t-yr">2009</span><span class="t-dt">2009 – 2013</span><span class="t-edu">Education</span></div>
+          <div class="t-slide-txt"><h3>B.Tech Information Technology</h3><div class="t-org">JNTU Kakinada · India</div>
+            </div>
         </article></div>
       <button type="button" class="cf-arrow cf-prev" aria-label="Previous role">‹</button>
       <button type="button" class="cf-arrow cf-next" aria-label="Next role">›</button>
-      <div class="cf-dots" role="tablist" aria-label="Choose a role"><button role="tab" aria-label="Role 1"></button><button role="tab" aria-label="Role 2"></button><button role="tab" aria-label="Role 3"></button><button role="tab" aria-label="Role 4"></button><button role="tab" aria-label="Role 5"></button><button role="tab" aria-label="Role 6"></button></div>
+      <div class="cf-dots" role="tablist" aria-label="Choose a role or degree"><button role="tab" aria-label="Role 1"></button><button role="tab" aria-label="Role 2"></button><button role="tab" aria-label="Education 3" class="d-edu"></button><button role="tab" aria-label="Role 4"></button><button role="tab" aria-label="Role 5"></button><button role="tab" aria-label="Role 6"></button><button role="tab" aria-label="Education 7" class="d-edu"></button><button role="tab" aria-label="Role 8"></button><button role="tab" aria-label="Education 9" class="d-edu"></button></div>
     </div>
   </div>
 </section>
