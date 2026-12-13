@@ -1222,6 +1222,50 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
 .t-plan-dark .t-plan-k{color:#8a7d70!important}
 @media (max-width:900px){.t-works{grid-template-columns:1fr!important}.t-work.w1{grid-template-columns:1fr}.t-work.w1 .t-work-img{grid-row:auto}.t-price{grid-template-columns:1fr!important}}
 @media (min-width:901px) and (max-width:1100px){.t-works{grid-template-columns:repeat(2,1fr)!important}}
+
+/* ===== declutter ===== */
+.t-pill{display:inline-flex;align-items:center;gap:8px;margin:0 auto 22px;padding:7px 16px 7px 12px;border-radius:999px;background:rgba(255,253,249,.75);border:1px solid #f0dcc8;font-size:13.5px;color:#4a3d32;transition:border-color .2s,background .2s}
+.t-pill:hover{background:#fffdf9;border-color:#e9b99a}
+.t-pill i{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.15)}
+.t-pill b{font-weight:600;color:#17120e}
+.t-pill span{color:#e2552b}
+.rk-hero{padding-top:64px}
+.hero .rk-hi{order:-1;font-size:15px!important;font-weight:500!important;color:var(--muted)!important;letter-spacing:0!important}
+.hero h1.rk-h1{gap:14px}
+.hero .rk-role{font-family:var(--display);font-size:clamp(34px,4.6vw,62px)!important;font-weight:600!important;letter-spacing:-.035em!important;line-height:1.06!important;color:#17120e!important;max-width:880px;margin:0 auto}
+.rk-stage{height:auto!important;margin-top:34px!important}
+.rk-m2{position:relative!important;top:auto!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.rk-m2 .rk-track{animation-duration:70s!important}
+.rk-m2 span{font-size:clamp(18px,1.7vw,22px)!important;font-weight:500!important;letter-spacing:-.01em!important;color:#9a8a7c!important}
+.rk-m2 span::after{color:#e6c3a8!important}
+.rk-cta{margin-top:34px!important}
+.t-trust2{text-align:center;font-size:13.5px;color:var(--dim);margin:22px auto 0;padding:0 24px}
+.hero .stats{background:transparent!important;border:0!important;border-top:1px solid #f0dfcd!important;border-radius:0!important;padding:28px 0 0!important;margin-top:52px!important;max-width:900px;margin-left:auto;margin-right:auto}
+.hero .stat .num{font-size:clamp(28px,2.6vw,36px)}
+.hero .stat p{font-size:13.5px}
+.hero{padding-bottom:10px!important}
+/* floating extras: just the chat button */
+.bitsy,.ask-chips,.bitsy-bubble{display:none!important}
+/* calmer cards */
+.t-sec{padding:96px 0 0}
+#services{padding-top:72px}
+.t-sk .t-pills span:nth-child(n+4){display:none}
+.t-svc-card p,.t-work p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0!important}
+.t-svc-card p{-webkit-line-clamp:3}
+.t-work.w1 p{-webkit-line-clamp:3}
+
+.t-pill{display:inline-block!important;line-height:1.4}
+.t-pill em{font-style:normal}
+.t-pill i{display:inline-block;vertical-align:middle;margin-right:8px}
+.t-pill span{margin-left:6px}
+.t-svc-card p{-webkit-line-clamp:unset!important;display:block!important}
+.rk-m2 .rk-track{animation:none!important;display:flex;flex-wrap:wrap;justify-content:center;width:100%!important;gap:4px 0}
+.rk-m2 .rk-track span:nth-child(n+6){display:none}
+.rk-m2 .rk-track span:nth-child(5)::after{content:none}
+.rk-m2{-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important;white-space:normal!important}
+.t-sub.t-left{text-align:left;margin-left:0}
+@media (max-width:900px){.t-work.w1 h3{font-size:22px!important}.t-work.w1>*{grid-column:1/-1!important}.t-work.w1 .t-work-img{grid-row:auto!important}}
+@media (max-width:640px){.t-pill small{display:none}.rk-m2 span{font-size:15px!important}}
 </style>
 </head>
 <body>
@@ -1256,11 +1300,10 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
 <section class="hero">
   <div class="rk-hero">
     <div class="wrap rk-intro">
-      <a class="nowbuilding" href="#duckomo" aria-label="Now building Duckomo™, a robot duck that streams its data into a Microsoft Fabric Lakehouse. See the project"><span class="nb-dot" aria-hidden="true"></span><span class="nb-txt"><b><span class="w" style="--i:0">Now</span> <span class="w" style="--i:1">building</span> <span class="w nb-brand" style="--i:2">Duckomo™,</span></b> <span class="w" style="--i:3">a</span> <span class="w" style="--i:4">robot</span> <span class="w" style="--i:5">duck</span> <span class="w" style="--i:6">that</span> <span class="w" style="--i:7">streams</span> <span class="w" style="--i:8">its</span> <span class="w" style="--i:9">data</span> <span class="w" style="--i:10">into</span> <span class="w" style="--i:11">a</span> <span class="w" style="--i:12">Microsoft</span> <span class="w" style="--i:13">Fabric</span> <span class="w" style="--i:14">Lakehouse</span></span><span class="nb-go"><span class="w" style="--i:15">See</span> <span class="w" style="--i:16">the</span> <span class="w" style="--i:17">project</span> <span class="nb-arrow" aria-hidden="true">→</span></span></a>
+      <a class="t-pill" href="#duckomo"><i aria-hidden="true"></i><em>Now building <b>Duckomo™</b><small>, a robot duck that streams into Microsoft Fabric</small></em><span aria-hidden="true">→</span></a>
       <h1 class="rk-h1"><span class="rk-hi">Hi, I'm Narendra Sykam</span><span class="rk-role">Senior Azure Data Engineer building Lakehouse platforms for analytics &amp; AI teams</span></h1>
     </div>
     <div class="rk-stage">
-      <div class="rk-marq rk-m1" aria-hidden="true"><div class="rk-track"><span>Lakehouse Platforms For Analytics &amp; AI Teams</span><span>Zero-Loss Migrations</span><span>Real-Time Streaming</span><span>Lakehouse Platforms For Analytics &amp; AI Teams</span><span>Zero-Loss Migrations</span><span>Real-Time Streaming</span></div></div>
       <div class="rk-marq rk-m2" aria-hidden="true"><div class="rk-track"><span>Azure Databricks</span><span>Microsoft Fabric</span><span>Delta Lake</span><span>Data Factory</span><span>PySpark</span><span>Azure Databricks</span><span>Microsoft Fabric</span><span>Delta Lake</span><span>Data Factory</span><span>PySpark</span></div></div>
     </div>
     <div class="rk-cta">
@@ -1268,7 +1311,7 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
       <a href="#work" class="btn btn-light">See my work</a>
     </div>
 
-    <div class="t-trust"><span class="t-trust-l">Trusted to deliver data platforms for</span><div class="t-trust-vp"><div class="t-trust-track"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg>Top US banks</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Global payments platform</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16v-4l2-5h10l2 5v4M3 16h18v3H3zM7 19v2M17 19v2"/><circle cx="7.5" cy="13.5" r=".8"/><circle cx="16.5" cy="13.5" r=".8"/></svg>Fortune 500 automaker</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.5 5"/></svg>Credit unions</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Regulatory reporting</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16V10M11 16V6M16 16v-4M21 16V8"/></svg>Financial services</span><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg>Top US banks</span><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Global payments platform</span><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16v-4l2-5h10l2 5v4M3 16h18v3H3zM7 19v2M17 19v2"/><circle cx="7.5" cy="13.5" r=".8"/><circle cx="16.5" cy="13.5" r=".8"/></svg>Fortune 500 automaker</span><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.5 5"/></svg>Credit unions</span><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Regulatory reporting</span><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16V10M11 16V6M16 16v-4M21 16V8"/></svg>Financial services</span></div></div></div>
+    <p class="t-trust2">Delivered for top US banks · a global payments platform · a Fortune 500 automaker · credit unions</p>
   </div>
   <div class="wrap">
     <div class="stats">
@@ -1288,7 +1331,7 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
       <article class="t-svc-card reveal">
         <span class="t-num">01</span>
         <h3>Lakehouse Architecture</h3>
-        <p>Medallion Lakehouses on Azure Databricks, Delta Lake and ADLS Gen2, with Bronze, Silver and Gold layers built for analytics and ML.</p>
+        <p>Medallion Lakehouses on Databricks and Delta Lake, ready for analytics and ML.</p>
         <div class="t-svc-vis v1" aria-hidden="true">
           <div class="v1-stack"><i class="g">Gold · star schema</i><i class="s">Silver · validated</i><i class="b">Bronze · raw</i></div>
         </div>
@@ -1296,7 +1339,7 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
       <article class="t-svc-card reveal">
         <span class="t-num">02</span>
         <h3>Microsoft Fabric Migrations</h3>
-        <p>Moving workloads to OneLake, Fabric Warehouse and Direct Lake models, with production cutovers that keep every row of history intact.</p>
+        <p>Production cutovers to OneLake and Fabric Warehouse, with every row of history intact.</p>
         <div class="t-svc-vis v2" aria-hidden="true">
           <div class="v-win"><div class="v-bar"><i></i><i></i><i></i><span>fabric_cutover.log</span></div>
             <ul><li>Lakehouse tables moved</li><li>Warehouse reconciled</li><li>CDC from core systems</li><li>Direct Lake re&#8209;pointed</li></ul>
@@ -1306,7 +1349,7 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
       <article class="t-svc-card reveal">
         <span class="t-num">03</span>
         <h3>Real&#8209;Time Streaming &amp; CDC</h3>
-        <p>Pipelines with Data Factory, Event Hubs, Kafka and PySpark, from REST APIs and core databases to Delta tables, in real time or on schedule.</p>
+        <p>Event Hubs, Kafka and PySpark pipelines from core systems to Delta, in real time.</p>
         <div class="t-svc-vis v3" aria-hidden="true">
           <div class="v-win"><div class="v3-k"><b class="v3-n">2.1M</b><small>events / hour</small></div>
             <svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="v3-line" d="M0 48 L20 40 L40 44 L60 30 L80 34 L100 20 L120 26 L140 14 L160 18 L180 8 L200 12" fill="none" stroke="#ff5a7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
