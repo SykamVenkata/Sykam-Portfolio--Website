@@ -937,11 +937,11 @@ header{background:rgba(246,241,234,.78)}
 .hero h1.rk-h1{max-width:none;margin:0;font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1.2;font-size:clamp(17px,1.6vw,21px);color:var(--ink-2);display:grid;gap:4px}
 .hero .rk-hi{letter-spacing:-.02em;font-size:clamp(24px,2.4vw,32px);font-weight:700;color:var(--ink)}
 .hero .rk-role{font-size:clamp(15px,1.3vw,18px);font-weight:500;letter-spacing:-.005em;color:var(--muted);line-height:1.4}
-.rk-stage{position:relative;height:clamp(420px,44vw,620px);margin-top:-10px}
+.rk-stage{position:relative;height:clamp(200px,20vw,280px);margin-top:18px}
 .rk-photo{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;z-index:2;-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 98%),linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 74%,transparent 98%),linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-composite:intersect;user-select:none;pointer-events:none}
 .rk-marq{position:absolute;left:0;right:0;z-index:1;overflow:hidden;white-space:nowrap}
-.rk-m1{top:36%}
-.rk-m2{top:calc(36% + clamp(52px,6.2vw,96px))}
+.rk-m1{top:8%}
+.rk-m2{top:calc(8% + clamp(52px,6.2vw,96px))}
 .rk-track{display:inline-flex;width:max-content;animation:rkmarq 40s linear infinite}
 .rk-m2 .rk-track{animation-direction:reverse;animation-duration:34s}
 .rk-track span{font-family:var(--display);font-size:clamp(38px,5.6vw,84px);letter-spacing:-.035em;line-height:1.1;padding-right:.6em}
@@ -949,7 +949,7 @@ header{background:rgba(246,241,234,.78)}
 .rk-m2 span{font-weight:700;color:#1d1611}
 .rk-m1 span::after,.rk-m2 span::after{content:"·";padding-left:.6em;color:#ff7a4d}
 @keyframes rkmarq{to{transform:translateX(-50%)}}
-.rk-cta{position:relative;z-index:3;display:flex;justify-content:center;gap:12px;margin-top:-34px}
+.rk-cta{position:relative;z-index:3;display:flex;justify-content:center;gap:12px;margin-top:0}
 .rk-cta .btn{padding:14px 26px;font-size:16px}
 .hero .stats{margin-top:44px;background:linear-gradient(180deg,#fff1e4,#fff8f1);border:1px solid #f4dcc6;border-radius:28px;padding:26px}
 .hero .stat{background:transparent;border:0;box-shadow:none}
@@ -962,10 +962,10 @@ section>.wrap>h2:first-child+.sub{margin-left:auto;margin-right:auto;text-align:
 .fchip.on{background:var(--grad);color:#fff;border-color:transparent}
 .fchip.on em{color:#fff;opacity:.85}
 @media (max-width:640px){
-  .rk-stage{height:400px}
-  .rk-m1{top:24%}
-  .rk-m2{top:calc(24% + 48px)}
-  .rk-cta{margin-top:-26px}
+  .rk-stage{height:150px}
+  .rk-m1{top:6%}
+  .rk-m2{top:calc(6% + 48px)}
+  .rk-cta{margin-top:0}
   .rk-cta .btn{padding:12px 20px;font-size:15px}
   .hero .stats{padding:16px;border-radius:22px}
 }
@@ -1208,7 +1208,6 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
     <div class="rk-stage">
       <div class="rk-marq rk-m1" aria-hidden="true"><div class="rk-track"><span>Lakehouse Platforms For Analytics &amp; AI Teams</span><span>Zero-Loss Migrations</span><span>Real-Time Streaming</span><span>Lakehouse Platforms For Analytics &amp; AI Teams</span><span>Zero-Loss Migrations</span><span>Real-Time Streaming</span></div></div>
       <div class="rk-marq rk-m2" aria-hidden="true"><div class="rk-track"><span>Azure Databricks</span><span>Microsoft Fabric</span><span>Delta Lake</span><span>Data Factory</span><span>PySpark</span><span>Azure Databricks</span><span>Microsoft Fabric</span><span>Delta Lake</span><span>Data Factory</span><span>PySpark</span></div></div>
-      <img class="rk-photo" src="media/hero-photo.webp" width="580" height="686" alt="Narendra Sykam, Senior Azure Data Engineer" fetchpriority="high">
     </div>
     <div class="rk-cta">
       <a href="mailto:venkatanksykam@gmail.com?subject=Senior%20Data%20Engineer%20opportunity" class="btn btn-dark">Email me <svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg></a>
