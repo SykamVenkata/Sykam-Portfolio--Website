@@ -1334,6 +1334,98 @@ a.t-band-row:hover .o{filter:saturate(1.3)}
 .t-svc-card,.t-plan,.t-work,.t-step{transition:transform .3s ease,box-shadow .3s ease,opacity .6s ease}
 .t-svc-card:hover,.t-plan:hover,.t-work:hover{transform:translateY(-5px)!important;box-shadow:0 28px 50px -36px rgba(120,60,20,.5)}
 @media (prefers-reduced-motion:reduce){.t-anim{opacity:1;transform:none;transition:none}.bars i,.tg i,.gov-row,.v2 li,.v2-big{opacity:1;transform:none;transition:none}.t-verified path{stroke-dashoffset:0}.hl-n{background-size:100% 100%}.t-in .t-kpi,.t-in .t-proof,.t-in .t-verified{animation:none}}
+/* ===== How I Work: interactive pipeline lab ===== */
+.lab{position:relative;margin-top:44px;border-radius:32px;padding:26px 26px 24px;background:radial-gradient(70% 60% at 0% 0%,#fff1df 0%,transparent 60%),radial-gradient(60% 60% at 100% 100%,#ffe3ec 0%,transparent 60%),#fffaf4;border:1px solid #f1e0cd;overflow:hidden;box-shadow:0 40px 80px -60px rgba(120,60,20,.5)}
+.lab::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(120,80,50,.09) 1px,transparent 1px);background-size:18px 18px;pointer-events:none}
+.lab::after{content:"";position:absolute;inset:-1px;border-radius:32px;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,#ff8a3d 78%,#ff5a7a 84%,#a855f7 90%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:labspin 6s linear infinite;pointer-events:none;opacity:.9}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes labspin{to{--ang:360deg}}
+.lab>*{position:relative;z-index:1}
+.lab-glow{position:absolute!important;z-index:0!important;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,61,.18),transparent 65%);left:var(--gx,50%);top:var(--gy,40%);transform:translate(-50%,-50%);pointer-events:none;transition:left .25s,top .25s}
+.lab-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lab-live{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a6a52}
+.lab-live i{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:labping 1.8s infinite}
+@keyframes labping{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}}
+.lab-ctrl{display:flex;gap:8px}
+.lab-ctrl button{font:600 13.5px var(--body);border:1px solid #f0d6c2;background:#fffdf9;color:#3b2f25;border-radius:999px;padding:9px 16px;cursor:pointer;transition:all .2s}
+.lab-ctrl button:hover{border-color:#ff8a3d;transform:translateY(-1px)}
+.lab-bad{background:linear-gradient(#fffdf9,#fffdf9) padding-box,var(--grad) border-box!important;border:1.5px solid transparent!important}
+.lab-play{width:40px;padding:9px 0!important}
+.lab-svg{display:block;width:100%;height:auto;margin:14px 0 6px;overflow:visible}
+.lab-path{fill:none;stroke:#ecd9c6;stroke-width:10;stroke-linecap:round}
+.lab-flow{fill:none;stroke:url(#labg);stroke-width:2.5;stroke-dasharray:6 10;animation:labdash 1.2s linear infinite;opacity:.8}
+@keyframes labdash{to{stroke-dashoffset:-32}}
+.lab-node rect{fill:#fffdf9;stroke:#efdcc8;stroke-width:1.5;transition:stroke .3s,filter .3s}
+.lab-node text{font:600 15px var(--display);fill:#17120e;text-anchor:middle}
+.lab-node text.s{font:500 10.5px var(--body);fill:#8a7d70}
+.lab-node text.n{font:700 13px var(--mono);fill:#e2552b}
+.lab-node.src rect,.lab-node.serve rect{fill:#fff6ee;stroke-dasharray:4 4}
+.lab-node[tabindex]{cursor:pointer;outline:none}
+.lab-node[tabindex]:hover rect,.lab-node[tabindex]:focus-visible rect{stroke:#ff8a3d}
+.lab-node.on rect{stroke:url(#labg);stroke-width:2.5;filter:drop-shadow(0 10px 18px rgba(255,90,122,.28))}
+.lab-node.hit rect{animation:labhit .5s ease}
+@keyframes labhit{40%{fill:#fff0e2}}
+.lab-node.q.hit rect{animation:labhitq .6s ease}
+@keyframes labhitq{40%{fill:#ffe4e4;stroke:#ef4444}}
+.lab-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 18px}
+.lab-stats div{background:rgba(255,253,249,.85);border:1px solid #f1e0cd;border-radius:14px;padding:12px 14px}
+.lab-stats b{display:block;font-family:var(--display);font-size:24px;letter-spacing:-.02em;color:#17120e}
+.lab-stats .ls-q{color:#dc2626}.lab-stats .ls-rate{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lab-stats span{font-size:12.5px;color:var(--muted)}
+.lab-tabs{display:flex;gap:6px;padding:5px;border-radius:999px;background:#f6ece1;width:max-content;max-width:100%;overflow-x:auto}
+.lab-tabs button{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--body);border:0;background:transparent;color:#6b5a4c;padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .25s}
+.lab-tabs button i{width:9px;height:9px;border-radius:3px}
+.lab-tabs button[aria-selected="true"]{background:#fffdf9;color:#17120e;box-shadow:0 6px 14px -8px rgba(120,60,20,.45)}
+.lab-panel{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;margin-top:16px;align-items:center}
+.lp-h{font-family:var(--display);font-size:26px;letter-spacing:-.025em}
+.lp-p{color:var(--muted);margin-top:10px;line-height:1.6;max-width:46ch}
+.lp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lp-chips span{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:#fff1e4;color:#b4471f}
+.lab-panel.swap .lp-txt,.lab-panel.swap .lp-vis{animation:labswap .45s ease}
+@keyframes labswap{from{opacity:0;transform:translateY(8px)}}
+.lp-term{background:#16110d;border-radius:16px;overflow:hidden;box-shadow:0 24px 40px -28px rgba(0,0,0,.6)}
+.lp-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#211a14}
+.lp-bar i{width:9px;height:9px;border-radius:50%;background:#4a3d31}
+.lp-bar i:first-child{background:#ff5f57}.lp-bar i:nth-child(2){background:#febc2e}.lp-bar i:nth-child(3){background:#28c840}
+.lp-file{font-family:var(--mono);font-size:11.5px;color:#a89584;margin-left:8px}
+.lp-code{margin:0;padding:14px 16px 16px;min-height:150px;font:12.5px/1.65 var(--mono);color:#efe3d6;white-space:pre-wrap;word-break:break-word}
+.lp-code .k{color:#ff9a6b}.lp-code .g{color:#4ade80}.lp-code .r{color:#f87171}.lp-code .d{color:#8a7a6b}.lp-code .y{color:#facc15}
+.lp-caret{display:inline-block;width:7px;height:14px;background:#ff8a3d;vertical-align:-2px;animation:twblink 1s steps(1) infinite}
+.lab-toast{position:absolute!important;right:24px;top:70px;z-index:3!important;background:#16110d;color:#fff;font-size:13px;padding:10px 14px;border-radius:12px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);opacity:0;transform:translateY(-6px);transition:all .3s;pointer-events:none}
+.lab-toast.show{opacity:1;transform:none}
+.lab-toast b{color:#f87171}
+@media (max-width:860px){.lab{padding:18px 14px}.lab-panel{grid-template-columns:1fr}.lab-stats{grid-template-columns:repeat(2,1fr)}.lab-node text.s{display:none}.lab-node text{font-size:17px}.lab-toast{left:14px;right:14px;top:auto;bottom:14px}}
+@media (prefers-reduced-motion:reduce){.lab::after,.lab-flow,.lab-live i{animation:none}}
+
+.lab-svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -6px}
+@media (max-width:860px){.lab-svg{min-width:760px}}
+/* ===== Experience: circular 3D carousel ===== */
+.cf{position:relative;margin-top:40px;border-radius:32px;overflow:hidden;padding:56px 0 64px;min-height:640px;isolation:isolate}
+.cf-bg{position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg at 50% 50%,#ffb36b,#ff6f91,#a855f7,#6d28d9,#ff8a3d,#ffd36b,#ffb36b);filter:blur(60px) saturate(1.1);opacity:.55;animation:cfspin 28s linear infinite}
+.cf::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 30% 40%,rgba(255,255,255,.0) 0 18px,rgba(255,255,255,.12) 20px 22px),linear-gradient(180deg,rgba(255,250,244,.35),rgba(255,250,244,.55))}
+@keyframes cfspin{to{transform:rotate(360deg)}}
+.cf-stage{position:relative;height:560px;perspective:1400px;transform-style:preserve-3d}
+.cf-card{position:absolute!important;left:50%;top:0;width:min(440px,78vw);margin-left:calc(min(440px,78vw) / -2);display:flex!important;flex-direction:column;gap:0!important;padding:14px!important;border-radius:26px!important;background:rgba(255,253,249,.92)!important;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.8)!important;box-shadow:0 40px 70px -40px rgba(60,20,40,.55);transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s,filter .7s;cursor:pointer;grid-template-columns:none!important;min-height:520px}
+.cf-card .t-slide-vis{min-height:150px!important;border-radius:18px;padding:18px!important}
+.cf-card .t-yr{font-size:52px!important}
+.cf-card .t-slide-txt{padding:16px 6px 4px!important}
+.cf-card h3{font-size:23px!important;margin-top:0!important}
+.cf-card ul{font-size:14px!important;gap:6px!important;margin-top:12px!important}
+.cf-card[data-pos="0"]{transform:translateX(0) translateZ(0) rotateY(0);z-index:5;opacity:1;cursor:default}
+.cf-card[data-pos="1"]{transform:translateX(62%) translateZ(-180px) rotateY(-38deg);z-index:4;opacity:.95;filter:brightness(.96)}
+.cf-card[data-pos="-1"]{transform:translateX(-62%) translateZ(-180px) rotateY(38deg);z-index:4;opacity:.95;filter:brightness(.96)}
+.cf-card[data-pos="2"]{transform:translateX(108%) translateZ(-380px) rotateY(-48deg);z-index:3;opacity:.6;filter:brightness(.9) blur(1px)}
+.cf-card[data-pos="-2"]{transform:translateX(-108%) translateZ(-380px) rotateY(48deg);z-index:3;opacity:.6;filter:brightness(.9) blur(1px)}
+.cf-card[data-pos="hide"]{transform:translateZ(-600px) scale(.6);opacity:0;pointer-events:none;z-index:1}
+.cf-card:not([data-pos="0"]) *{pointer-events:none}
+.cf-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,253,249,.9);color:#17120e;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 12px 24px -14px rgba(0,0,0,.5);transition:transform .2s,background .2s}
+.cf-arrow:hover{background:#17120e;color:#fff;transform:translateY(-50%) scale(1.06)}
+.cf-prev{left:18px}.cf-next{right:18px}
+.cf-dots{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:8px;z-index:10}
+.cf-dots button{width:8px;height:8px;border-radius:999px;border:0;background:rgba(23,18,14,.25);cursor:pointer;padding:0;transition:all .3s}
+.cf-dots button[aria-selected="true"]{width:26px;background:#17120e}
+@media (max-width:700px){.cf{padding:34px 0 56px;min-height:0}.cf-stage{height:600px}.cf-card[data-pos="1"],.cf-card[data-pos="-1"]{opacity:.5}.cf-card[data-pos="2"],.cf-card[data-pos="-2"]{opacity:0}.cf-arrow{width:38px;height:38px;font-size:22px}.cf-prev{left:6px}.cf-next{right:6px}.cf-dots{bottom:24px}}
+@media (prefers-reduced-motion:reduce){.cf-bg{animation:none}.cf-card{transition:none}}
 </style>
 </head>
 <body>
@@ -1561,13 +1653,48 @@ a.t-band-row:hover .o{filter:saturate(1.3)}
 <section class="t-sec" id="process">
   <div class="wrap">
     <h2 class="t-title reveal">How I Work</h2>
-    <p class="t-sub reveal">The pattern I use on every platform: every record earns its way into Gold.</p>
-    <div class="t-proc">
-      <svg class="t-proc-lines" aria-hidden="true"></svg>
-      <article class="t-step" data-n="1"><span class="t-badge">Bronze</span><div><h3><span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg></span>1 Land it raw</h3><p>Every source lands as is in Bronze, append only, so nothing is lost and any day can be replayed.</p></div></article>
-      <article class="t-step" data-n="2"><span class="t-badge">Silver</span><div><h3><span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>2 Check it hard</h3><p>Silver applies data quality rules, removes duplicates and handles late data before anything moves on.</p></div></article>
-      <article class="t-step" data-n="3"><span class="t-badge">Quarantine</span><div><h3><span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M12 8v5M12 16h.01"/></svg></span>3 Quarantine what fails</h3><p>Bad rows go to a quarantine table with the reason attached, so they get fixed, not silently dropped.</p></div></article>
-      <article class="t-step" data-n="4"><span class="t-badge">Gold</span><div><h3><span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>4 Publish what reconciles</h3><p>Gold goes live only after it reconciles with the source, then serves Power BI and AI.</p></div></article>
+    <p class="t-sub reveal">Every record earns its way into Gold. Watch it happen, inject a bad record, or tap a stage.</p>
+    <div class="lab reveal" aria-label="Interactive Medallion pipeline">
+      <div class="lab-glow" aria-hidden="true"></div>
+      <div class="lab-top">
+        <span class="lab-live"><i></i>Live pipeline · simulated</span>
+        <div class="lab-ctrl">
+          <button type="button" class="lab-bad">⚡ Inject a bad record</button>
+          <button type="button" class="lab-play" aria-pressed="false" aria-label="Pause the pipeline">❚❚</button>
+        </div>
+      </div>
+      <div class="lab-svgwrap"><svg class="lab-svg" viewBox="0 0 1000 300" role="img" aria-label="Records flow from sources into Bronze, through Silver quality checks, failing rows go to Quarantine, the rest publish to Gold and serve Power BI and AI">
+        <defs>
+          <linearGradient id="labg" x1="0" x2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset=".55" stop-color="#ff5a7a"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+          <filter id="labblur"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <path id="lab-main" class="lab-path" d="M90 120 H300 H520 H740 H910"/>
+        <path id="lab-q" class="lab-path q" d="M520 120 C520 200 520 200 520 232"/>
+        <path class="lab-flow" d="M90 120 H910"/>
+        <g class="lab-pk"></g>
+        <g class="lab-node src" data-k="src" transform="translate(40 80)"><rect width="100" height="80" rx="18"/><text x="50" y="36">Sources</text><text class="s" x="50" y="56">APIs · CDC · IoT</text></g>
+        <g class="lab-node" data-k="bronze" tabindex="0" role="button" aria-label="Bronze stage" transform="translate(240 70)"><rect width="120" height="100" rx="20"/><circle class="dot" cx="24" cy="24" r="7" fill="#c47a3c"/><text x="60" y="54">Bronze</text><text class="s" x="60" y="74">land it raw</text><text class="n" x="60" y="92">0</text></g>
+        <g class="lab-node" data-k="silver" tabindex="0" role="button" aria-label="Silver stage" transform="translate(460 70)"><rect width="120" height="100" rx="20"/><circle class="dot" cx="24" cy="24" r="7" fill="#94a3b8"/><text x="60" y="54">Silver</text><text class="s" x="60" y="74">check it hard</text><text class="n" x="60" y="92">0</text></g>
+        <g class="lab-node" data-k="gold" tabindex="0" role="button" aria-label="Gold stage" transform="translate(680 70)"><rect width="120" height="100" rx="20"/><circle class="dot" cx="24" cy="24" r="7" fill="#eab308"/><text x="60" y="54">Gold</text><text class="s" x="60" y="74">reconciled, certified</text><text class="n" x="60" y="92">0</text></g>
+        <g class="lab-node serve" data-k="serve" transform="translate(860 80)"><rect width="110" height="80" rx="18"/><text x="55" y="36">Power BI · AI</text><text class="s" x="55" y="56">one answer</text></g>
+        <g class="lab-node q" data-k="quarantine" tabindex="0" role="button" aria-label="Quarantine stage" transform="translate(445 228)"><rect width="150" height="60" rx="16"/><circle class="dot" cx="22" cy="30" r="6" fill="#ef4444"/><text x="84" y="28">Quarantine</text><text class="n" x="84" y="47">0</text></g>
+              </svg></div>
+      <div class="lab-stats">
+        <div><b class="ls-in">0</b><span>records landed</span></div>
+        <div><b class="ls-ok">0</b><span>passed quality</span></div>
+        <div><b class="ls-q">0</b><span>quarantined</span></div>
+        <div><b class="ls-rate">100%</b><span>trusted in Gold</span></div>
+      </div>
+      <div class="lab-tabs" role="tablist" aria-label="Pipeline stages">
+        <button role="tab" data-k="bronze" aria-selected="true"><i style="background:#c47a3c"></i>1 Bronze</button>
+        <button role="tab" data-k="silver" aria-selected="false"><i style="background:#94a3b8"></i>2 Silver</button>
+        <button role="tab" data-k="quarantine" aria-selected="false"><i style="background:#ef4444"></i>3 Quarantine</button>
+        <button role="tab" data-k="gold" aria-selected="false"><i style="background:#eab308"></i>4 Gold</button>
+      </div>
+      <div class="lab-panel" role="tabpanel">
+        <div class="lp-txt"><h3 class="lp-h"></h3><p class="lp-p"></p><div class="lp-chips"></div></div>
+        <div class="lp-vis"><div class="lp-term"><div class="lp-bar"><i></i><i></i><i></i><span class="lp-file"></span></div><pre class="lp-code"></pre></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1576,43 +1703,42 @@ a.t-band-row:hover .o{filter:saturate(1.3)}
 <section class="t-sec" id="experience">
   <div class="wrap">
     <h2 class="t-title reveal">Where I've Done It</h2>
-    <div class="t-car reveal" aria-roledescription="carousel" aria-label="Experience">
-      <div class="t-car-vp"><div class="t-car-track"><article class="t-slide" aria-roledescription="slide" aria-label="1 of 6">
+    <div class="cf reveal" aria-roledescription="carousel" aria-label="Experience">
+      <div class="cf-bg" aria-hidden="true"></div>
+      <div class="cf-stage"><article class="t-slide cf-card" data-i="0" aria-roledescription="slide" aria-label="1 of 6">
           <div class="t-slide-vis"><span class="t-yr">2026</span><span class="t-dt">Jan 2026 – Present</span><span class="t-cur">● Current</span></div>
           <div class="t-slide-txt"><h3>Senior Azure Data Engineer</h3><div class="t-org">Fortune 500 automaker · Frisco, TX</div>
             <ul><li>Building the Azure Lakehouse behind connected-vehicle analytics, ingesting <b class="hl-n">2M+</b> telemetry events per hour into Medallion Delta Lake tables</li><li>Helped 5 Agile teams deploy pipelines <b class="hl-n">40%</b> faster with reusable data products and a modular Lakehouse on Databricks, ADF and Fabric</li><li>Cut Power BI query time from <b class="hl-n">18 seconds</b> to <b class="hl-n">under 6</b> with star schemas and SCD Type 1 and 2 in dbt</li><li>Own 24/7 production support at a <b class="hl-n">99.9%</b> SLA, and reduced Databricks compute spend with auto-scaling, Z-Ordering and compaction</li></ul>
-            <div class="t-car-nav"><button type="button" class="t-prev" aria-label="Previous role">←</button><span class="t-count">01 / 06</span><button type="button" class="t-next" aria-label="Next role">→</button></div></div>
-        </article>
-        <article class="t-slide" aria-roledescription="slide" aria-label="2 of 6">
+            </div>
+        </article><article class="t-slide cf-card" data-i="1" aria-roledescription="slide" aria-label="2 of 6">
           <div class="t-slide-vis"><span class="t-yr">2025</span><span class="t-dt">Jan 2025 – Nov 2025</span></div>
           <div class="t-slide-txt"><h3>Senior Data Engineer</h3><div class="t-org">Financial services client · San Jose, CA</div>
             <ul><li>Led the Databricks-to-Microsoft Fabric production migration and cutover of a financial data platform</li><li>Reduced incremental refresh latency by <b class="hl-n">32%</b> with CDC pipelines from core banking databases</li><li>Scaled ingestion to <b class="hl-n">500K+</b> daily records with Python and Databricks, including vector embeddings for AI workloads</li><li>Fixed recurring nightly Spark memory bottlenecks on multi-terabyte jobs</li></ul>
-            <div class="t-car-nav"><button type="button" class="t-prev" aria-label="Previous role">←</button><span class="t-count">02 / 06</span><button type="button" class="t-next" aria-label="Next role">→</button></div></div>
-        </article>
-        <article class="t-slide" aria-roledescription="slide" aria-label="3 of 6">
+            </div>
+        </article><article class="t-slide cf-card" data-i="2" aria-roledescription="slide" aria-label="3 of 6">
           <div class="t-slide-vis"><span class="t-yr">2022</span><span class="t-dt">Jun 2022 – Apr 2023</span></div>
           <div class="t-slide-txt"><h3>Azure Data Engineer</h3><div class="t-org">Financial services client · Bengaluru, India</div>
             <ul><li>Reduced warehouse reporting latency by <b class="hl-n">15%</b> by moving legacy transformations into parameterized ADF and Databricks Medallion pipelines</li><li>Improved multi-terabyte query concurrency by tuning Synapse distribution keys, indexing and materialized views</li><li>Cataloged end-to-end lineage in Microsoft Purview for regulatory audits</li></ul>
-            <div class="t-car-nav"><button type="button" class="t-prev" aria-label="Previous role">←</button><span class="t-count">03 / 06</span><button type="button" class="t-next" aria-label="Next role">→</button></div></div>
-        </article>
-        <article class="t-slide" aria-roledescription="slide" aria-label="4 of 6">
+            </div>
+        </article><article class="t-slide cf-card" data-i="3" aria-roledescription="slide" aria-label="4 of 6">
           <div class="t-slide-vis"><span class="t-yr">2020</span><span class="t-dt">Mar 2020 – May 2022</span></div>
           <div class="t-slide-txt"><h3>Risk Data Engineer</h3><div class="t-org">Top US bank · Hyderabad, India</div>
             <ul><li>Increased risk transaction processing throughput by <b class="hl-n">30%</b> by moving legacy batch to Spark and Databricks</li><li>Saved <b class="hl-n">13 hours</b> of manual reconciliation a week with automated data quality validation</li><li>Brought regulatory audit queries down from minutes to seconds with Snowflake and partitioned storage</li></ul>
-            <div class="t-car-nav"><button type="button" class="t-prev" aria-label="Previous role">←</button><span class="t-count">04 / 06</span><button type="button" class="t-next" aria-label="Next role">→</button></div></div>
-        </article>
-        <article class="t-slide" aria-roledescription="slide" aria-label="5 of 6">
+            </div>
+        </article><article class="t-slide cf-card" data-i="4" aria-roledescription="slide" aria-label="5 of 6">
           <div class="t-slide-vis"><span class="t-yr">2018</span><span class="t-dt">Jul 2018 – Mar 2020</span></div>
           <div class="t-slide-txt"><h3>Associate Data Engineer</h3><div class="t-org">Global digital payments platform · Hyderabad, India</div>
             <ul><li>Reduced SQL query latency by <b class="hl-n">20%</b> on payment event logs with real-time Kafka ingestion</li><li>Made daily reports available <b class="hl-n">2 hours</b> earlier by optimizing orchestration across batch jobs</li></ul>
-            <div class="t-car-nav"><button type="button" class="t-prev" aria-label="Previous role">←</button><span class="t-count">05 / 06</span><button type="button" class="t-next" aria-label="Next role">→</button></div></div>
-        </article>
-        <article class="t-slide" aria-roledescription="slide" aria-label="6 of 6">
+            </div>
+        </article><article class="t-slide cf-card" data-i="5" aria-roledescription="slide" aria-label="6 of 6">
           <div class="t-slide-vis"><span class="t-yr">2013</span><span class="t-dt">Jun 2013 – Jul 2015</span></div>
           <div class="t-slide-txt"><h3>Junior Data Warehouse Engineer</h3><div class="t-org">Major US bank · Hyderabad, India</div>
             <ul><li>Improved reporting query latency by <b class="hl-n">14%</b> by tuning T-SQL, indexing and partitioning in SQL Server, and built SSIS ETL pipelines</li></ul>
-            <div class="t-car-nav"><button type="button" class="t-prev" aria-label="Previous role">←</button><span class="t-count">06 / 06</span><button type="button" class="t-next" aria-label="Next role">→</button></div></div>
-        </article></div></div>
+            </div>
+        </article></div>
+      <button type="button" class="cf-arrow cf-prev" aria-label="Previous role">‹</button>
+      <button type="button" class="cf-arrow cf-next" aria-label="Next role">›</button>
+      <div class="cf-dots" role="tablist" aria-label="Choose a role"><button role="tab" aria-label="Role 1"></button><button role="tab" aria-label="Role 2"></button><button role="tab" aria-label="Role 3"></button><button role="tab" aria-label="Role 4"></button><button role="tab" aria-label="Role 5"></button><button role="tab" aria-label="Role 6"></button></div>
     </div>
   </div>
 </section>
@@ -2507,6 +2633,102 @@ if ('IntersectionObserver' in window) {
   if(tr){var mark=function(){var x=tr.style.transform.match(/-?\d+/);var idx=x?Math.abs(+x[0])/100:0;[].forEach.call(tr.children,function(s,j){s.classList.toggle('on',j===idx)})};
     new MutationObserver(mark).observe(tr,{attributes:true,attributeFilter:['style']});
     new IntersectionObserver(function(es){if(es[0].isIntersecting)mark()},{threshold:.4}).observe(tr)}
+})();
+</script>
+<script>
+(function(){
+  var lab=document.querySelector('.lab');if(!lab)return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var svg=lab.querySelector('.lab-svg'),pkG=lab.querySelector('.lab-pk'),main=lab.querySelector('#lab-main'),qp=lab.querySelector('#lab-q');
+  var L=main.getTotalLength(),QL=qp.getTotalLength();
+  var X={bronze:300,silver:520,gold:740};
+  var node=function(k){return lab.querySelector('.lab-node[data-k="'+k+'"]')};
+  var cnt={bronze:0,silver:0,gold:0,quarantine:0},st={in:0,ok:0,q:0};
+  var stat=function(c,v){lab.querySelector(c).textContent=v.toLocaleString()};
+  function bump(k){cnt[k]++;var n=node(k);n.querySelector('.n').textContent=cnt[k].toLocaleString();n.classList.remove('hit');void n.getBBox();n.classList.add('hit')}
+  function upd(){stat('.ls-in',st.in);stat('.ls-ok',st.ok);stat('.ls-q',st.q);lab.querySelector('.ls-rate').textContent='100%'}
+  var NS='http://www.w3.org/2000/svg',pk=[],playing=!reduce,visible=false,last=0,spawnT=0,forceBad=0;
+  function spawn(bad){var c=document.createElementNS(NS,'circle');c.setAttribute('r',bad?7:6);c.setAttribute('fill',bad?'#ef4444':'url(#labg)');if(!bad)c.setAttribute('fill',['#ff8a3d','#ff5a7a','#a855f7'][Math.floor(Math.random()*3)]);
+    pkG.appendChild(c);pk.push({el:c,d:0,bad:bad,q:false,qd:0,v:.16+Math.random()*.05,seen:{}})}
+  function step(t){
+    if(!last)last=t;var dt=Math.min(50,t-last);last=t;
+    if(playing&&visible){
+      spawnT-=dt;if(spawnT<=0){spawn(forceBad>0?(forceBad--,true):Math.random()<.12);spawnT=650+Math.random()*400}
+      for(var i=pk.length-1;i>=0;i--){var p=pk[i];
+        if(!p.q){p.d+=p.v*dt;var pt=main.getPointAtLength(Math.min(p.d,L));p.el.setAttribute('cx',pt.x);p.el.setAttribute('cy',pt.y);
+          ['bronze','silver','gold'].forEach(function(k){if(!p.seen[k]&&pt.x>=X[k]){p.seen[k]=1;
+            if(k==='bronze'){bump('bronze');st.in++}
+            if(k==='silver'){bump('silver');if(p.bad){p.q=true;p.qd=0}else st.ok++}
+            if(k==='gold')bump('gold');upd()}});
+          if(p.d>=L){p.el.remove();pk.splice(i,1)}}
+        else{p.qd+=.1*dt;var q=qp.getPointAtLength(Math.min(p.qd,QL));p.el.setAttribute('cx',q.x);p.el.setAttribute('cy',q.y);
+          if(p.qd>=QL){bump('quarantine');st.q++;upd();p.el.remove();pk.splice(i,1)}}
+      }
+    }
+    requestAnimationFrame(step)
+  }
+  if(!reduce)requestAnimationFrame(step);
+  new IntersectionObserver(function(es){visible=es[0].isIntersecting},{threshold:.15}).observe(lab);
+  // controls
+  var playB=lab.querySelector('.lab-play');
+  playB.addEventListener('click',function(){playing=!playing;playB.textContent=playing?'❚❚':'▶';playB.setAttribute('aria-label',playing?'Pause the pipeline':'Play the pipeline');playB.setAttribute('aria-pressed',!playing)});
+  var toast=document.createElement('div');toast.className='lab-toast';lab.appendChild(toast);
+  var reasons=['null customer_id','amount below zero','duplicate event_id','schema drift: new column','late record, 3 days old','invalid currency code'];
+  lab.querySelector('.lab-bad').addEventListener('click',function(){
+    if(reduce){st.q++;bump('quarantine');upd()}else{forceBad++;spawnT=0;playing=true;playB.textContent='❚❚'}
+    toast.innerHTML='Caught in Silver: <b>'+reasons[Math.floor(Math.random()*reasons.length)]+'</b> → Quarantine';toast.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){toast.classList.remove('show')},2600);
+    show('quarantine',true);
+  });
+  // cursor glow
+  var glow=lab.querySelector('.lab-glow');
+  lab.addEventListener('pointermove',function(e){var r=lab.getBoundingClientRect();glow.style.setProperty('--gx',(e.clientX-r.left)+'px');glow.style.setProperty('--gy',(e.clientY-r.top)+'px')});
+  // stage details
+  var D={
+    bronze:{h:'1 · Land it raw',p:'Every source lands as is in Bronze, append only, so nothing is lost and any day can be replayed.',c:['Auto Loader','ADF','Event Hubs','CDC'],f:'bronze_ingest.py',
+      code:'<span class="d"># append only, keep every byte</span>\n<span class="k">spark</span>.readStream.format(<span class="y">"cloudFiles"</span>)\n  .load(<span class="y">"abfss://landing/events/"</span>)\n  .withColumn(<span class="y">"_ingested_at"</span>, current_timestamp())\n  .writeStream.table(<span class="y">"bronze.events"</span>)\n<span class="g">✓ 2.1M rows/hr landed · offsets checkpointed</span>'},
+    silver:{h:'2 · Check it hard',p:'Silver applies data quality rules, removes duplicates and handles late data before anything moves on.',c:['13 quality rules','Dedupe','Watermarks','Data contracts'],f:'silver_quality.sql',
+      code:'<span class="k">EXPECT</span> customer_id <span class="k">IS NOT NULL</span>      <span class="g">✓ pass</span>\n<span class="k">EXPECT</span> amount &gt;= 0                 <span class="g">✓ pass</span>\n<span class="k">EXPECT</span> event_id <span class="k">UNIQUE</span>             <span class="g">✓ pass</span>\n<span class="k">EXPECT</span> currency <span class="k">IN</span> (<span class="y">ISO_4217</span>)    <span class="g">✓ pass</span>\n<span class="k">WATERMARK</span> event_time <span class="y">10 minutes</span>\n<span class="g">✓ 99.6% of rows promoted to Silver</span>'},
+    quarantine:{h:'3 · Quarantine what fails',p:'Bad rows go to a quarantine table with the reason attached, so they get fixed, not silently dropped.',c:['Reason codes','Alerting','Replay after fix'],f:'quarantine.events',
+      code:'<span class="d">event_id   reason                    rule</span>\n<span class="r">e_10492</span>    null customer_id          <span class="y">DQ_01</span>\n<span class="r">e_10511</span>    amount below zero         <span class="y">DQ_02</span>\n<span class="r">e_10533</span>    duplicate event_id        <span class="y">DQ_03</span>\n<span class="d">→ owner notified · fix · replay to Silver</span>'},
+    gold:{h:'4 · Publish what reconciles',p:'Gold goes live only after it reconciles with the source, then serves Power BI and AI with one certified answer.',c:['Reconciliation gate','Star schema','Direct Lake','Azure OpenAI'],f:'gold_publish.log',
+      code:'<span class="k">reconcile</span> source vs gold      <span class="g">✓ 0 rows differ</span>\n<span class="k">publish</span> gold.risk_mart          <span class="g">✓ certified</span>\n<span class="k">refresh</span> Power BI (Direct Lake)  <span class="g">✓ &lt;6s queries</span>\n\n<span class="d">ask&gt;</span> What was the NPL ratio last month?\n<span class="y">ai&gt;</span>  2.31%, same number as the Power BI report.'}
+  };
+  var panel=lab.querySelector('.lab-panel'),tabs=[].slice.call(lab.querySelectorAll('.lab-tabs button')),cur='bronze',typer,auto=true,autoT;
+  function type(html){var code=panel.querySelector('.lp-code');clearInterval(typer);if(reduce){code.innerHTML=html;return}
+    var tmp=document.createElement('div');tmp.innerHTML=html;var nodes=[];(function walk(n,cls){n.childNodes.forEach(function(c){if(c.nodeType===3)nodes.push([c.textContent,cls]);else walk(c,c.className)})})(tmp,'');
+    code.innerHTML='';var ni=0,ci=0,span=null;
+    typer=setInterval(function(){for(var k=0;k<3;k++){if(ni>=nodes.length){clearInterval(typer);code.insertAdjacentHTML('beforeend','<span class="lp-caret"></span>');return}
+      var n=nodes[ni];if(ci===0){span=document.createElement('span');if(n[1])span.className=n[1];code.appendChild(span)}
+      span.textContent+=n[0][ci++];if(ci>=n[0].length){ni++;ci=0}}},16)}
+  function show(k,fromUser){cur=k;var d=D[k];
+    tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.k===k)});
+    ['bronze','silver','gold','quarantine'].forEach(function(x){node(x).classList.toggle('on',x===k)});
+    panel.querySelector('.lp-h').textContent=d.h;panel.querySelector('.lp-p').textContent=d.p;
+    panel.querySelector('.lp-chips').innerHTML=d.c.map(function(c){return '<span>'+c+'</span>'}).join('');
+    panel.querySelector('.lp-file').textContent=d.f;
+    panel.classList.remove('swap');void panel.offsetWidth;panel.classList.add('swap');type(d.code);
+    if(fromUser){auto=false;clearInterval(autoT)}}
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.k,true)})});
+  ['bronze','silver','gold','quarantine'].forEach(function(k){var n=node(k);n.addEventListener('click',function(){show(k,true)});n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(k,true)}})});
+  show('bronze');
+  var order=['bronze','silver','quarantine','gold'];
+  if(!reduce)autoT=setInterval(function(){if(auto&&visible)show(order[(order.indexOf(cur)+1)%4])},7000);
+})();
+</script>
+<script>
+(function(){
+  var cf=document.querySelector('.cf');if(!cf)return;
+  var cards=[].slice.call(cf.querySelectorAll('.cf-card')),n=cards.length,idx=0,dots=[].slice.call(cf.querySelectorAll('.cf-dots button'));
+  function go(i){idx=(i%n+n)%n;cards.forEach(function(c,j){var d=j-idx;if(d>n/2)d-=n;if(d<-n/2)d+=n;c.dataset.pos=Math.abs(d)<=2?String(d):'hide';c.classList.toggle('on',d===0);c.setAttribute('aria-hidden',d!==0)});
+    dots.forEach(function(b,j){b.setAttribute('aria-selected',j===idx)})}
+  cf.querySelector('.cf-prev').addEventListener('click',function(){go(idx-1)});
+  cf.querySelector('.cf-next').addEventListener('click',function(){go(idx+1)});
+  dots.forEach(function(b,j){b.addEventListener('click',function(){go(j)})});
+  cards.forEach(function(c,j){c.addEventListener('click',function(){if(j!==idx)go(j)})});
+  cf.tabIndex=0;cf.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1)});
+  var x0=null;cf.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  cf.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(idx+(dx<0?1:-1));x0=null});
+  go(0);
 })();
 </script>
 </body>
