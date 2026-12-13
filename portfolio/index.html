@@ -1175,6 +1175,53 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
 }
 @media (max-width:560px){.t-sec{padding:80px 0 20px}.t-yr{font-size:48px}.t-copy{flex-direction:column;gap:6px}.t-contact{padding:50px 16px}}
 @media (prefers-reduced-motion:reduce){.t-trust-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.flow em{animation:none}.t-car-track{transition:none}}
+
+/* ===== polish round ===== */
+.hero{padding-bottom:0}
+#services{padding-top:56px}
+.t-navsoc{display:flex;align-items:center;gap:4px;margin-right:8px}
+.t-navsoc a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#3b2f25;transition:background .2s,color .2s,transform .2s}
+.t-navsoc a:hover{background:#17120e;color:#fff;transform:translateY(-1px)}
+.t-navsoc svg{width:17px;height:17px}
+@media (max-width:980px){.t-navsoc{display:none}}
+/* soft panels instead of solid color blocks */
+.t-svc-vis,.t-sk-vis{background:radial-gradient(120% 90% at 0% 0%,#fff3e2 0%,transparent 55%),radial-gradient(100% 80% at 100% 100%,#ffe6ee 0%,transparent 55%),#fffaf4!important;border:1px solid #f3e3d3}
+.t-svc-vis::before,.t-sk-vis::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(120,80,50,.10) 1px,transparent 1px);background-size:16px 16px;pointer-events:none}
+.t-svc-vis>*,.t-sk-vis>*{position:relative;z-index:1}
+.v1-stack i,.v-win,.tg i,.bars,.gov-row{border:1px solid #f0e2d2;box-shadow:0 14px 28px -20px rgba(120,60,20,.35)}
+.sv-arch{padding:10px}
+.sv-arch .proj-arch{width:100%;height:auto;max-width:520px}
+/* case covers: light with gradient metric */
+.t-gcov{background:radial-gradient(90% 80% at 0% 0%,#fff1df,transparent 60%),radial-gradient(90% 80% at 100% 100%,#ffe3ec,transparent 60%),#fffaf4!important;color:#5a4d42}
+.t-gcov b{font-size:clamp(22px,2.1vw,32px)!important;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* experience panel */
+.t-slide-vis{background:radial-gradient(100% 80% at 0% 0%,#ffeed9,transparent 60%),radial-gradient(100% 80% at 100% 100%,#ffe0ea,transparent 60%),#fffaf4!important;color:#5a4d42;border:1px solid #f3e3d3}
+.t-yr{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-cur{background:#dcfce7!important;color:#15803d}
+/* selected work: tidy grid, featured first */
+.t-works{grid-template-columns:repeat(3,1fr)!important;gap:22px!important}
+.t-work[class*="w"]{grid-column:auto!important;margin-top:0!important;transform:none!important;display:flex;flex-direction:column}
+.t-work.w1{grid-column:1/-1!important;display:grid;grid-template-columns:1.25fr 1fr;gap:10px 28px;align-items:center;padding:14px}
+.t-work.w1 .t-work-img{grid-row:1/6}.t-work.w1 .t-work-more{margin-top:6px;padding-top:0}.t-work.w1>*:not(.t-work-img){grid-column:2}
+.t-work-img{aspect-ratio:1200/627!important;background:#0e1424}
+.t-work-img img{object-fit:cover;object-position:center}
+.t-work-tag{position:static!important;display:inline-block;align-self:flex-start;margin:14px 8px 0;background:#fff1e4!important;color:#b4471f!important}
+.t-work .t-work-img .t-work-tag{display:none}
+.t-work-meta{display:inline-block;margin:14px 8px 0;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:#fff1e4;color:#b4471f;align-self:flex-start}
+.t-work.w1 .t-work-meta{margin-top:0}
+.t-work.w1 h3{font-size:28px;margin-top:10px}
+.t-work.w1 p{font-size:16px}
+.t-work h3{margin-top:10px}
+.t-work-more{margin:14px 8px 0;font-size:14px;font-weight:600;color:#e2552b;margin-top:auto;padding-top:14px}
+/* certifications: no dark block */
+.t-plan-dark{display:contents!important}
+.t-price{grid-template-columns:repeat(3,1fr)!important;gap:14px!important;background:transparent!important;border:0!important;padding:0!important}
+.t-plan{background:#fffdf9;border:1px solid var(--line);border-radius:24px;color:var(--ink)!important;transition:transform .3s,box-shadow .3s}
+.t-plan:hover{transform:translateY(-4px);box-shadow:0 30px 50px -36px rgba(120,60,20,.45)}
+.t-plan-dark .t-plan p{color:var(--muted)!important}
+.t-plan-dark .t-plan-k{color:#8a7d70!important}
+@media (max-width:900px){.t-works{grid-template-columns:1fr!important}.t-work.w1{grid-template-columns:1fr}.t-work.w1 .t-work-img{grid-row:auto}.t-price{grid-template-columns:1fr!important}}
+@media (min-width:901px) and (max-width:1100px){.t-works{grid-template-columns:repeat(2,1fr)!important}}
 </style>
 </head>
 <body>
@@ -1192,7 +1239,14 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
       <a href="#experience">Experience</a>
     </div>
     <div class="nav-cta">
-      <a href="#contact" class="btn t-btn-grad t-navbtn">Let's Talk</a>
+      <div class="t-navsoc">
+        <a href="https://www.linkedin.com/in/vnarendrasykam/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+        <a href="https://github.com/SykamVenkata" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
+        <a href="https://x.com/SykamNarendra" target="_blank" rel="noopener" aria-label="X" data-tip="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.9zm-1.1 18h1.7L6.3 3.9H4.5z"/></svg></a>
+        <a href="https://www.youtube.com/@SykamNarendra" target="_blank" rel="noopener" aria-label="YouTube" data-tip="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg></a>
+        <a href="mailto:venkatanksykam@gmail.com" aria-label="Email" data-tip="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+      <a href="mailto:venkatanksykam@gmail.com?subject=Senior%20Data%20Engineer%20opportunity" class="btn t-btn-grad t-navbtn">Let's Talk</a>
     </div>
   </nav>
 </header>
@@ -1275,7 +1329,31 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
       <article class="t-sk" style="--i:1">
         <div class="t-sk-txt"><h3>Streaming &amp; Processing</h3><p>Batch, streaming and CDC pipelines that land millions of events an hour, with exactly&#8209;once Gold tables.</p>
           <div class="t-pills"><span>Event Hubs</span><span>Apache Kafka</span><span>PySpark</span><span>Python</span><span>SQL · T&#8209;SQL</span><span>Airflow</span></div></div>
-        <div class="t-sk-vis sv2" aria-hidden="true"><div class="flow"><b>Event Hubs</b><b>Kafka</b><b>Spark</b><b>Delta</b><em></em><em style="animation-delay:-1s"></em><em style="animation-delay:-2s"></em></div><div class="flow-k">2M+ events / hour · 99.9% SLA</div></div>
+        <div class="t-sk-vis sv2 sv-arch"><svg class="proj-arch" viewBox="0 0 560 312" role="img" aria-labelledby="pa-title pa-desc">
+          <title id="pa-title">Architecture of the real-time vehicle telemetry Lakehouse</title>
+          <desc id="pa-desc">Simulated fleet streams into Event Hubs, Databricks Structured Streaming writes Bronze, Silver and Gold Delta tables with a quarantine for bad rows, Unity Catalog governs access, and Power BI reads the Gold tables.</desc>
+          <defs><marker id="pa-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#64748b"/></marker></defs>
+          <rect x="150" y="40" width="300" height="200" rx="16" fill="#f0f9ff" stroke="#bae6fd" stroke-dasharray="5 5"/>
+          <text x="164" y="60" class="pa-s" style="fill:#0369a1">Azure Databricks · Delta Lake</text>
+          <g class="pa-lines" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#pa-ar)">
+            <path d="M120 95 H160"/>
+            <path d="M285 95 H305"/><path d="M222 118 V150"/>
+            <path d="M380 118 V182"/>
+          </g>
+          <g class="pa-packets"><circle r="4" fill="#0ea5e9" class="pa-pk"><animateMotion dur="6s" begin="0s" repeatCount="indefinite" path="M120 95 H380 V205 H511 V120" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="4" fill="#14b8a6" class="pa-pk"><animateMotion dur="6s" begin="-1.5s" repeatCount="indefinite" path="M120 95 H380 V205 H511 V120" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="4" fill="#0ea5e9" class="pa-pk"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite" path="M120 95 H380 V205 H511 V120" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="4" fill="#14b8a6" class="pa-pk"><animateMotion dur="6s" begin="-4.5s" repeatCount="indefinite" path="M120 95 H380 V205 H511 V120" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="3.6" fill="#ef4444" class="pa-pk"><animateMotion dur="4.5s" begin="-1s" repeatCount="indefinite" path="M120 95 H222 V172" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle></g>
+          <g><rect x="14" y="72" width="106" height="46" rx="9" fill="#fff" stroke="#0369a1" stroke-width="1.5"/><rect x="14" y="72" width="5" height="46" rx="2" fill="#0369a1"/><text x="28" y="92" class="pa-t">Event Hubs</text><text x="28" y="108" class="pa-s">Kafka stream</text></g>
+          <g><rect x="160" y="72" width="125" height="46" rx="9" fill="#fff" stroke="#b45309" stroke-width="1.5"/><rect x="160" y="72" width="5" height="46" rx="2" fill="#b45309"/><text x="174" y="92" class="pa-t">Bronze</text><text x="174" y="108" class="pa-s">raw + offsets</text></g>
+          <g><rect x="305" y="72" width="135" height="46" rx="9" fill="#fff" stroke="#64748b" stroke-width="1.5"/><rect x="305" y="72" width="5" height="46" rx="2" fill="#64748b"/><text x="319" y="92" class="pa-t">Silver</text><text x="319" y="108" class="pa-s">validated, deduped</text></g>
+          <g><rect x="160" y="150" width="125" height="46" rx="9" fill="#fff" stroke="#dc2626" stroke-width="1.5"/><rect x="160" y="150" width="5" height="46" rx="2" fill="#dc2626"/><text x="174" y="170" class="pa-t">Quarantine</text><text x="174" y="186" class="pa-s">failed rules</text></g>
+          <g><rect x="305" y="182" width="135" height="46" rx="9" fill="#fff" stroke="#ca8a04" stroke-width="1.5"/><rect x="305" y="182" width="5" height="46" rx="2" fill="#ca8a04"/><text x="319" y="202" class="pa-t">Gold</text><text x="319" y="218" class="pa-s">metrics, alerts</text></g>
+          <g><rect x="468" y="72" width="86" height="46" rx="9" fill="#fff" stroke="#eab308" stroke-width="1.5"/><rect x="468" y="72" width="5" height="46" rx="2" fill="#eab308"/><text x="482" y="92" class="pa-t">Power BI</text><text x="482" y="108" class="pa-s">live fleet</text></g>
+          <g><rect x="150" y="256" width="300" height="46" rx="9" fill="#fff" stroke="#0f766e" stroke-width="1.5"/><rect x="150" y="256" width="5" height="46" rx="2" fill="#0f766e"/><text x="164" y="276" class="pa-t">Unity Catalog</text><text x="164" y="292" class="pa-s">grants · column masks · lineage</text></g>
+          <path d="M300 256 V242" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="3 4"/>
+          <path class="pa-flow" d="M440 205 H511 V120" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#pa-ar)"/>
+          <rect class="pa-pulse" x="468" y="72" width="86" height="46" rx="9" fill="none" stroke="#eab308" stroke-width="2"/>
+          <g class="pa-live"><rect x="470" y="16" width="84" height="24" rx="12" fill="#fff" stroke="#bbf7d0"/><circle cx="485" cy="28" r="4" fill="#16a34a" class="pa-dot"/><text x="495" y="32" class="pa-s" style="fill:#15803d;font-weight:600">Streaming</text></g>
+          <text x="14" y="150" class="pa-s">events/hr</text><text x="14" y="134" class="pa-t pa-count" style="font-size:16px">2.1M</text>
+        </svg></div>
       </article>
       <article class="t-sk" style="--i:2">
         <div class="t-sk-txt"><h3>Modeling &amp; BI</h3><p>Star schemas and SCD Type 1 and 2 in dbt that turn 18&#8209;second dashboards into sub&#8209;6&#8209;second ones.</p>
@@ -1298,38 +1376,38 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
     <p class="t-sub reveal">Open&#8209;source projects you can run today and production problems I've owned end to end. Tap any card for the details.</p>
     <div class="t-works">
       <article class="t-work w1" id="duckomo" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Duckomo™: a robot duck that streams into the Lakehouse, open details">
-        <div class="t-work-img"><img src="media/duckomo-cover.jpg" alt="" loading="lazy"><span class="t-work-tag">Open source · Robotics + real time data</span></div>
-        <h3>Duckomo™: a robot duck that streams into the Lakehouse</h3><p>A walking robot duck is the data source for a real time Lakehouse on Microsoft Fabric.</p>
+        <div class="t-work-img"><img src="media/duckomo-cover.jpg" alt="" loading="lazy"></div>
+        <span class="t-work-meta">Open source · Robotics + real time data</span><h3>Duckomo™: a robot duck that streams into the Lakehouse</h3><p>A walking robot duck is the data source for a real time Lakehouse on Microsoft Fabric.</p><span class="t-work-more">View details →</span>
         <template><div class="t-m-tag">Open source · Robotics + real time data</div><h3>Duckomo™: a robot duck that streams into the Lakehouse</h3><p>Duckomo™ is my Hiwonder WonderDuck, a small walking robot duck, and the data source for a real time Lakehouse on Microsoft Fabric. While the physical robot is on its way, its digital twin walks in simulation on a policy I trained, and telemetry in the robot&#x27;s own format already streams through Kafka into Fabric.</p><ul class="t-m-pts"><li>Walking policy trained in MuJoCo with PPO and exported to ONNX</li><li>Edge publisher with store and forward, so no event is lost when WiFi drops</li><li>Live on Microsoft Fabric: Eventstream, Eventhouse (KQL) and a Bronze Lakehouse</li><li>Bronze, Silver and Gold with quality checks and alerts for falls, tilt, overheating and low voltage</li></ul><div class="t-pills"><span>Microsoft Fabric</span><span>Eventhouse (KQL)</span><span>Kafka</span><span>MQTT</span><span>Spark</span><span>Delta Lake</span><span>MuJoCo</span></div><div class="t-m-btns"><button type="button" class="btn t-btn-grad" data-video="media/duckomo-launch.mp4" data-poster="media/duckomo-poster.jpg" data-title="Duckomo™" data-length="launch video">▶ Watch video</button><a class="btn btn-light" href="https://github.com/SykamVenkata/wonderduck-realtime-lakehouse" target="_blank" rel="noopener">View code on GitHub</a><a class="btn btn-light" href="https://duckomo.com" target="_blank" rel="noopener">Visit https://duckomo.com</a><a class="btn btn-light" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Weekly build log: Duckumentation</a></div><p class="t-m-note">WonderDuck model © Hiwonder, CC BY-NC-SA 4.0. Unofficial community project, not affiliated with Hiwonder.</p></template>
       </article>
       <article class="t-work w2" id="case-fabric" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Databricks to Microsoft Fabric production migration, open details">
-        <div class="t-work-img"><div class="t-gcov c1"><b>Databricks → Fabric</b><span>0 rows lost · refresh −32%</span></div><span class="t-work-tag">Case study · Financial services</span></div>
-        <h3>Databricks to Microsoft Fabric production migration</h3><p>Cutover with full historical data integrity and 32% faster refresh.</p>
+        <div class="t-work-img"><div class="t-gcov c1"><b>Databricks → Fabric</b><span>0 rows lost · refresh −32%</span></div></div>
+        <span class="t-work-meta">Case study · Financial services</span><h3>Databricks to Microsoft Fabric production migration</h3><p>Cutover with full historical data integrity and 32% faster refresh.</p><span class="t-work-more">View details →</span>
         <template><div class="t-m-tag">Case study · Financial services</div><h3>Databricks to Microsoft Fabric production migration</h3><dl class="t-m-case"><div><dt>Problem</dt><dd>A financial reporting platform had to move off Databricks to Fabric without breaking the Power BI reports the business relied on.</dd></div><div><dt>Approach</dt><dd>Moved legacy datasets into Fabric Lakehouse, Warehouse and OneLake with Fabric Data Pipelines, added CDC from core banking databases, and automated Dev/Test/Prod promotion.</dd></div><div><dt>Result</dt><dd>Direct Lake models re-pointed at cutover, refresh latency down 32%, and manual promotion errors eliminated.</dd></div></dl><div class="t-pills"><span>Microsoft Fabric</span><span>OneLake</span><span>CDC</span><span>Direct Lake</span><span>Azure DevOps</span></div></template>
       </article>
       <article class="t-work w3" id="telemetry" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Real-time vehicle telemetry Lakehouse, open details">
-        <div class="t-work-img"><img src="media/telemetry-poster.jpg" alt="" loading="lazy"><span class="t-work-tag">Open source · Streaming Lakehouse</span></div>
-        <h3>Real-time vehicle telemetry Lakehouse</h3><p>A simulated fleet streams into Delta Lake with quality rules, Unity Catalog and live Power BI.</p>
+        <div class="t-work-img"><img src="media/telemetry-poster.jpg" alt="" loading="lazy"></div>
+        <span class="t-work-meta">Open source · Streaming Lakehouse</span><h3>Real-time vehicle telemetry Lakehouse</h3><p>A simulated fleet streams into Delta Lake with quality rules, Unity Catalog and live Power BI.</p><span class="t-work-more">View details →</span>
         <template><div class="t-m-tag">Open source · Streaming Lakehouse</div><h3>Real-time vehicle telemetry Lakehouse</h3><p>A simulated fleet streams readings into Event Hubs. Databricks Structured Streaming lands them in Delta Lake Bronze, Silver and Gold tables with data quality rules, deduplication and late-data handling, Unity Catalog governs access, and Power BI shows the fleet live.</p><ul class="t-m-pts"><li>13 data quality rules, with failed rows kept in a quarantine table</li><li>Exactly-once Gold tables using watermarks and MERGE</li><li>Terraform and a Databricks Asset Bundle for Azure deployment</li><li>Runs on a laptop with one command, tested in CI on every push</li></ul><div class="t-pills"><span>PySpark</span><span>Structured Streaming</span><span>Delta Lake</span><span>Event Hubs</span><span>Unity Catalog</span><span>Terraform</span><span>GitHub Actions</span></div><div class="t-m-btns"><button type="button" class="btn t-btn-grad" data-video="media/telemetry-60s.mp4" data-poster="media/telemetry-poster.jpg" data-title="Real-time vehicle telemetry Lakehouse">▶ Watch video</button><a class="btn btn-light" href="https://github.com/SykamVenkata/realtime-vehicle-telemetry-lakehouse" target="_blank" rel="noopener">View code on GitHub</a><a class="btn btn-light" href="https://github.com/SykamVenkata/realtime-vehicle-telemetry-lakehouse/blob/main/docs/design-decisions.md" target="_blank" rel="noopener">Read design decisions</a></div></template>
       </article>
       <article class="t-work w4" id="case-bi" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Making leadership dashboards fast again, open details">
-        <div class="t-work-img"><div class="t-gcov c2"><b>18s → &lt;6s</b><span>Power BI query time</span></div><span class="t-work-tag">Case study · Automotive BI</span></div>
-        <h3>Making leadership dashboards fast again</h3><p>Power BI queries cut from 18 seconds to under 6.</p>
+        <div class="t-work-img"><div class="t-gcov c2"><b>18s → &lt;6s</b><span>Power BI query time</span></div></div>
+        <span class="t-work-meta">Case study · Automotive BI</span><h3>Making leadership dashboards fast again</h3><p>Power BI queries cut from 18 seconds to under 6.</p><span class="t-work-more">View details →</span>
         <template><div class="t-m-tag">Case study · Automotive BI</div><h3>Making leadership dashboards fast again</h3><dl class="t-m-case"><div><dt>Problem</dt><dd>Power BI semantic models on top of the warehouse took about 18 seconds per query, slowing down the reports leadership checks every day.</dd></div><div><dt>Approach</dt><dd>Profiled the slow queries, then redesigned the serving layer as star-schema fact and dimension tables with SCD Type 1 and 2 in dbt across Azure Synapse and Snowflake.</dd></div><div><dt>Result</dt><dd>Query time fell from 18 seconds to under 6, measured with SQL query profiling.</dd></div></dl><div class="t-pills"><span>dbt</span><span>Synapse</span><span>Snowflake</span><span>Star schema</span><span>Power BI</span></div></template>
       </article>
       <article class="t-work w5" id="banking" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Azure Banking Risk Lakehouse, open details">
-        <div class="t-work-img"><img src="media/banking-cover.jpg" alt="" loading="lazy"><span class="t-work-tag">Open source · Banking credit risk</span></div>
-        <h3>Azure Banking Risk Lakehouse</h3><p>One certified answer for NPL ratio, roll rate and loss allowance across BI, SQL and AI.</p>
+        <div class="t-work-img"><img src="media/banking-cover.jpg" alt="" loading="lazy"></div>
+        <span class="t-work-meta">Open source · Banking credit risk</span><h3>Azure Banking Risk Lakehouse</h3><p>One certified answer for NPL ratio, roll rate and loss allowance across BI, SQL and AI.</p><span class="t-work-more">View details →</span>
         <template><div class="t-m-tag">Open source · Banking credit risk</div><h3>Azure Banking Risk Lakehouse</h3><p>Risk, finance and treasury each calculated NPL ratio, roll rate and loss allowance their own way. This Azure Lakehouse gives Power BI, SQL users and an AI assistant one certified answer, governed from the source contract to the dashboard.</p><ul class="t-m-pts"><li>Data contracts drive the schema, quality rules and PII masking</li><li>Bad rows go to quarantine; credit-risk fields like CECL stages are recomputed, not trusted</li><li>Gold is published only after a BCBS 239-style reconciliation gate</li><li>Governed metrics catalog and an Azure OpenAI index so AI answers match Power BI</li></ul><div class="t-pills"><span>Azure Data Factory</span><span>Databricks</span><span>Delta Lake</span><span>Unity Catalog</span><span>Azure OpenAI</span><span>Power BI</span><span>Terraform</span></div><div class="t-m-btns"><button type="button" class="btn t-btn-grad" data-video="media/banking-60s.mp4" data-poster="media/banking-poster.jpg" data-title="Azure Banking Risk Lakehouse">▶ Watch video</button><a class="btn btn-light" href="https://github.com/SykamVenkata/azure-banking-risk-lakehouse" target="_blank" rel="noopener">View code on GitHub</a><a class="btn btn-light" href="https://github.com/SykamVenkata/azure-banking-risk-lakehouse/blob/main/docs/design-decisions.md" target="_blank" rel="noopener">Read design decisions</a></div></template>
       </article>
       <article class="t-work w6" id="case-stream" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Streaming Lakehouse for connected-vehicle telemetry, open details">
-        <div class="t-work-img"><div class="t-gcov c3"><b>2M+ / hour</b><span>events at a 99.9% SLA</span></div><span class="t-work-tag">Case study · Automotive IoT</span></div>
-        <h3>Streaming Lakehouse for connected-vehicle telemetry</h3><p>2M+ events per hour at a 99.9% SLA, with releases 40% faster across 5 teams.</p>
+        <div class="t-work-img"><div class="t-gcov c3"><b>2M+ / hour</b><span>events at a 99.9% SLA</span></div></div>
+        <span class="t-work-meta">Case study · Automotive IoT</span><h3>Streaming Lakehouse for connected-vehicle telemetry</h3><p>2M+ events per hour at a 99.9% SLA, with releases 40% faster across 5 teams.</p><span class="t-work-more">View details →</span>
         <template><div class="t-m-tag">Case study · Automotive IoT</div><h3>Streaming Lakehouse for connected-vehicle telemetry</h3><dl class="t-m-case"><div><dt>Problem</dt><dd>Vehicle telemetry had to land reliably and quickly enough to feed analytics and ML, while 5 Agile teams shipped pipelines on the same platform.</dd></div><div><dt>Approach</dt><dd>Built Event Hubs, Kafka and PySpark streaming into Bronze, Silver and Gold Delta tables, with reusable data products, data contracts, Unity Catalog governance, Terraform and multi-stage CI/CD.</dd></div><div><dt>Result</dt><dd>2M+ events per hour ingested, pipeline releases 40% faster across 5 teams, and a 99.9% SLA under 24/7 ownership.</dd></div></dl><div class="t-pills"><span>Event Hubs</span><span>Kafka</span><span>PySpark</span><span>Delta Lake</span><span>Unity Catalog</span></div></template>
       </article>
       <article class="t-work w7" id="member360" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Credit Union Member 360 on Microsoft Fabric, open details">
-        <div class="t-work-img"><img src="media/member360-cover.jpg" alt="" loading="lazy"><span class="t-work-tag">Open source · Master data + ML</span></div>
-        <h3>Credit Union Member 360 on Microsoft Fabric</h3><p>One golden member across banking, insurance and investments, put to work in BI, ML and a copilot.</p>
+        <div class="t-work-img"><img src="media/member360-cover.jpg" alt="" loading="lazy"></div>
+        <span class="t-work-meta">Open source · Master data + ML</span><h3>Credit Union Member 360 on Microsoft Fabric</h3><p>One golden member across banking, insurance and investments, put to work in BI, ML and a copilot.</p><span class="t-work-more">View details →</span>
         <template><div class="t-m-tag">Open source · Master data + ML</div><h3>Credit Union Member 360 on Microsoft Fabric</h3><p>Core banking, insurance and investment systems share no member key. This project resolves the same person across all three into one golden member, then puts that Member 360 to work in BI, machine learning and a PII-safe service copilot.</p><ul class="t-m-pts"><li>Identity resolution with 100% match precision and 98% recall, measured against ground truth</li><li>Churn model (AUC 0.88) and next-best-product offers that respect eligibility, logged to MLflow</li><li>dbt gold layer on Fabric Warehouse and a Direct Lake model with row-level security</li><li>AML monitoring kept out of front-line tools; the copilot gets an allow-list brief</li></ul><div class="t-pills"><span>Microsoft Fabric</span><span>OneLake</span><span>PySpark</span><span>dbt</span><span>MLflow</span><span>Direct Lake</span><span>Terraform</span></div><div class="t-m-btns"><button type="button" class="btn t-btn-grad" data-video="media/member360-60s.mp4" data-poster="media/member360-poster.jpg" data-title="Credit Union Member 360 on Microsoft Fabric">▶ Watch video</button><a class="btn btn-light" href="https://github.com/SykamVenkata/credit-union-member360-fabric" target="_blank" rel="noopener">View code on GitHub</a><a class="btn btn-light" href="https://github.com/SykamVenkata/credit-union-member360-fabric/blob/main/docs/design-decisions.md" target="_blank" rel="noopener">Read design decisions</a></div></template>
       </article>
     </div>
@@ -1354,14 +1432,14 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
           <div class="t-plan-big">Microsoft Fabric</div>
           <p>Microsoft Certified: Fabric Analytics Engineer Associate</p>
           <ul><li>Lakehouse and Warehouse</li><li>Pipelines and dataflows</li><li>Semantic models</li><li>Power BI at scale</li></ul>
-          <a class="btn btn-white" href="https://learn.microsoft.com/api/credentials/share/en-us/VenkataNarendraKumarSykam-6516/564F30ED952017DC?sharingId=34E5CA03066CA3A1" target="_blank" rel="noopener">Verify credential</a>
+          <a class="btn t-btn-grad" href="https://learn.microsoft.com/api/credentials/share/en-us/VenkataNarendraKumarSykam-6516/564F30ED952017DC?sharingId=34E5CA03066CA3A1" target="_blank" rel="noopener">Verify credential</a>
         </article>
         <article class="t-plan">
           <span class="t-plan-k">Amazon Web Services</span>
           <div class="t-plan-big">AWS Data Engineer</div>
           <p>AWS Certified Data Engineer – Associate</p>
           <ul><li>Data ingestion and transformation</li><li>Data store management</li><li>Data operations and support</li><li>Security and governance</li></ul>
-          <a class="btn btn-white" href="https://www.credly.com/badges/6b84a1da-97a7-4277-9714-44ab38530326" target="_blank" rel="noopener">Verify credential</a>
+          <a class="btn t-btn-grad" href="https://www.credly.com/badges/6b84a1da-97a7-4277-9714-44ab38530326" target="_blank" rel="noopener">Verify credential</a>
         </article>
       </div>
     </div>
@@ -1390,37 +1468,37 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
     <div class="t-car reveal" aria-roledescription="carousel" aria-label="Experience">
       <div class="t-car-vp"><div class="t-car-track"><article class="t-slide" aria-roledescription="slide" aria-label="1 of 6">
           <div class="t-slide-vis"><span class="t-yr">2026</span><span class="t-dt">Jan 2026 – Present</span><span class="t-cur">● Current</span></div>
-          <div class="t-slide-txt"><span class="t-quote" aria-hidden="true">”</span><h3>Senior Azure Data Engineer</h3><div class="t-org">Fortune 500 automaker · Frisco, TX</div>
+          <div class="t-slide-txt"><h3>Senior Azure Data Engineer</h3><div class="t-org">Fortune 500 automaker · Frisco, TX</div>
             <ul><li>Building the Azure Lakehouse behind connected-vehicle analytics, ingesting 2M+ telemetry events per hour into Medallion Delta Lake tables</li><li>Helped 5 Agile teams deploy pipelines 40% faster with reusable data products and a modular Lakehouse on Databricks, ADF and Fabric</li><li>Cut Power BI query time from 18 seconds to under 6 with star schemas and SCD Type 1 and 2 in dbt</li><li>Own 24/7 production support at a 99.9% SLA, and reduced Databricks compute spend with auto-scaling, Z-Ordering and compaction</li></ul>
             <div class="t-car-nav"><button type="button" class="t-prev" aria-label="Previous role">←</button><span class="t-count">01 / 06</span><button type="button" class="t-next" aria-label="Next role">→</button></div></div>
         </article>
         <article class="t-slide" aria-roledescription="slide" aria-label="2 of 6">
           <div class="t-slide-vis"><span class="t-yr">2025</span><span class="t-dt">Jan 2025 – Nov 2025</span></div>
-          <div class="t-slide-txt"><span class="t-quote" aria-hidden="true">”</span><h3>Senior Data Engineer</h3><div class="t-org">Financial services client · San Jose, CA</div>
+          <div class="t-slide-txt"><h3>Senior Data Engineer</h3><div class="t-org">Financial services client · San Jose, CA</div>
             <ul><li>Led the Databricks-to-Microsoft Fabric production migration and cutover of a financial data platform</li><li>Reduced incremental refresh latency by 32% with CDC pipelines from core banking databases</li><li>Scaled ingestion to 500K+ daily records with Python and Databricks, including vector embeddings for AI workloads</li><li>Fixed recurring nightly Spark memory bottlenecks on multi-terabyte jobs</li></ul>
             <div class="t-car-nav"><button type="button" class="t-prev" aria-label="Previous role">←</button><span class="t-count">02 / 06</span><button type="button" class="t-next" aria-label="Next role">→</button></div></div>
         </article>
         <article class="t-slide" aria-roledescription="slide" aria-label="3 of 6">
           <div class="t-slide-vis"><span class="t-yr">2022</span><span class="t-dt">Jun 2022 – Apr 2023</span></div>
-          <div class="t-slide-txt"><span class="t-quote" aria-hidden="true">”</span><h3>Azure Data Engineer</h3><div class="t-org">Financial services client · Bengaluru, India</div>
+          <div class="t-slide-txt"><h3>Azure Data Engineer</h3><div class="t-org">Financial services client · Bengaluru, India</div>
             <ul><li>Reduced warehouse reporting latency by 15% by moving legacy transformations into parameterized ADF and Databricks Medallion pipelines</li><li>Improved multi-terabyte query concurrency by tuning Synapse distribution keys, indexing and materialized views</li><li>Cataloged end-to-end lineage in Microsoft Purview for regulatory audits</li></ul>
             <div class="t-car-nav"><button type="button" class="t-prev" aria-label="Previous role">←</button><span class="t-count">03 / 06</span><button type="button" class="t-next" aria-label="Next role">→</button></div></div>
         </article>
         <article class="t-slide" aria-roledescription="slide" aria-label="4 of 6">
           <div class="t-slide-vis"><span class="t-yr">2020</span><span class="t-dt">Mar 2020 – May 2022</span></div>
-          <div class="t-slide-txt"><span class="t-quote" aria-hidden="true">”</span><h3>Risk Data Engineer</h3><div class="t-org">Top US bank · Hyderabad, India</div>
+          <div class="t-slide-txt"><h3>Risk Data Engineer</h3><div class="t-org">Top US bank · Hyderabad, India</div>
             <ul><li>Increased risk transaction processing throughput by 30% by moving legacy batch to Spark and Databricks</li><li>Saved 13 hours of manual reconciliation a week with automated data quality validation</li><li>Brought regulatory audit queries down from minutes to seconds with Snowflake and partitioned storage</li></ul>
             <div class="t-car-nav"><button type="button" class="t-prev" aria-label="Previous role">←</button><span class="t-count">04 / 06</span><button type="button" class="t-next" aria-label="Next role">→</button></div></div>
         </article>
         <article class="t-slide" aria-roledescription="slide" aria-label="5 of 6">
           <div class="t-slide-vis"><span class="t-yr">2018</span><span class="t-dt">Jul 2018 – Mar 2020</span></div>
-          <div class="t-slide-txt"><span class="t-quote" aria-hidden="true">”</span><h3>Associate Data Engineer</h3><div class="t-org">Global digital payments platform · Hyderabad, India</div>
+          <div class="t-slide-txt"><h3>Associate Data Engineer</h3><div class="t-org">Global digital payments platform · Hyderabad, India</div>
             <ul><li>Reduced SQL query latency by 20% on payment event logs with real-time Kafka ingestion</li><li>Made daily reports available 2 hours earlier by optimizing orchestration across batch jobs</li></ul>
             <div class="t-car-nav"><button type="button" class="t-prev" aria-label="Previous role">←</button><span class="t-count">05 / 06</span><button type="button" class="t-next" aria-label="Next role">→</button></div></div>
         </article>
         <article class="t-slide" aria-roledescription="slide" aria-label="6 of 6">
           <div class="t-slide-vis"><span class="t-yr">2013</span><span class="t-dt">Jun 2013 – Jul 2015</span></div>
-          <div class="t-slide-txt"><span class="t-quote" aria-hidden="true">”</span><h3>Junior Data Warehouse Engineer</h3><div class="t-org">Major US bank · Hyderabad, India</div>
+          <div class="t-slide-txt"><h3>Junior Data Warehouse Engineer</h3><div class="t-org">Major US bank · Hyderabad, India</div>
             <ul><li>Improved reporting query latency by 14% by tuning T-SQL, indexing and partitioning in SQL Server, and built SSIS ETL pipelines</li></ul>
             <div class="t-car-nav"><button type="button" class="t-prev" aria-label="Previous role">←</button><span class="t-count">06 / 06</span><button type="button" class="t-next" aria-label="Next role">→</button></div></div>
         </article></div></div>
@@ -1442,21 +1520,7 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="t-sec" id="contact">
-  <div class="wrap">
-    <div class="t-contact reveal">
-      <h2 class="t-title">Let's Build Your Next Data Platform</h2>
-      <form class="t-form" novalidate>
-        <label>Name<input name="name" type="text" placeholder="Enter your name" autocomplete="name" required></label>
-        <label>Email<input name="email" type="email" placeholder="Enter your email" autocomplete="email" required></label>
-        <label>Role or project details<textarea name="details" rows="4" placeholder="Tell me about the role or the data problem" required></textarea></label>
-        <button type="submit" class="btn t-btn-grad t-submit">Send message</button>
-        <p class="t-form-note">Opens your email app with the message ready to send to venkatanksykam@gmail.com.</p>
-      </form>
-    </div>
-  </div>
-</section>
+
 
 
 
