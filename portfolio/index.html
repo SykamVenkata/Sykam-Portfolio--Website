@@ -1266,6 +1266,26 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
 .t-sub.t-left{text-align:left;margin-left:0}
 @media (max-width:900px){.t-work.w1 h3{font-size:22px!important}.t-work.w1>*{grid-column:1/-1!important}.t-work.w1 .t-work-img{grid-row:auto!important}}
 @media (max-width:640px){.t-pill small{display:none}.rk-m2 span{font-size:15px!important}}
+
+/* ===== scrolling touches ===== */
+.t-tools{max-width:980px;margin:0 auto;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.t-tools-track{display:flex;width:max-content;animation:rkmarq 55s linear infinite}
+.t-tools:hover .t-tools-track{animation-play-state:paused}
+.t-tools-track span{font-size:clamp(15px,1.4vw,18px);font-weight:500;color:#9a8a7c;padding:0 22px;position:relative;white-space:nowrap;transition:color .2s}
+.t-tools-track span:hover{color:#17120e}
+.t-tools-track span::after{content:"";position:absolute;right:-2px;top:50%;width:4px;height:4px;border-radius:50%;background:#e6c3a8;margin-top:-2px}
+.t-band{padding:110px 0 40px;overflow:hidden}
+.t-band-row{display:block;overflow:hidden;white-space:nowrap;color:#17120e}
+.t-band-track{display:inline-flex;width:max-content;animation:rkmarq 48s linear infinite}
+.t-band-rev .t-band-track{animation-direction:reverse;animation-duration:60s}
+.t-band-track span{font-family:var(--display);font-weight:600;font-size:clamp(40px,6.2vw,92px);letter-spacing:-.04em;line-height:1.08;padding-right:.5em}
+.t-band-track span::after{content:"✦";font-size:.42em;vertical-align:middle;padding-left:.5em;color:#ff8a3d}
+.t-band-track .o{color:transparent;-webkit-text-stroke:1.5px #c9b6a5}
+.t-band-row:first-child .o{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0;color:transparent}
+a.t-band-row:hover .t-band-track{animation-play-state:paused}
+a.t-band-row:hover .o{filter:saturate(1.3)}
+.t-band-rev .t-band-track span{font-size:clamp(30px,4.4vw,64px);color:#d9c9ba}
+@media (prefers-reduced-motion:reduce){.t-tools-track,.t-band-track{animation:none}}
 </style>
 </head>
 <body>
@@ -1304,7 +1324,7 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
       <h1 class="rk-h1"><span class="rk-hi">Hi, I'm Narendra Sykam</span><span class="rk-role">Senior Azure Data Engineer building Lakehouse platforms for analytics &amp; AI teams</span></h1>
     </div>
     <div class="rk-stage">
-      <div class="rk-marq rk-m2" aria-hidden="true"><div class="rk-track"><span>Azure Databricks</span><span>Microsoft Fabric</span><span>Delta Lake</span><span>Data Factory</span><span>PySpark</span><span>Azure Databricks</span><span>Microsoft Fabric</span><span>Delta Lake</span><span>Data Factory</span><span>PySpark</span></div></div>
+      <div class="t-tools" aria-label="Core tools"><div class="t-tools-track"><span>Azure Databricks</span><span>Microsoft Fabric</span><span>Delta Lake</span><span>Data Factory</span><span>PySpark</span><span>Event Hubs</span><span>Apache Kafka</span><span>Unity Catalog</span><span>Synapse</span><span>dbt</span><span>Snowflake</span><span>Power BI</span><span>Terraform</span><span>Python</span><span>SQL</span><span>Azure DevOps</span><span aria-hidden="true">Azure Databricks</span><span aria-hidden="true">Microsoft Fabric</span><span aria-hidden="true">Delta Lake</span><span aria-hidden="true">Data Factory</span><span aria-hidden="true">PySpark</span><span aria-hidden="true">Event Hubs</span><span aria-hidden="true">Apache Kafka</span><span aria-hidden="true">Unity Catalog</span><span aria-hidden="true">Synapse</span><span aria-hidden="true">dbt</span><span aria-hidden="true">Snowflake</span><span aria-hidden="true">Power BI</span><span aria-hidden="true">Terraform</span><span aria-hidden="true">Python</span><span aria-hidden="true">SQL</span><span aria-hidden="true">Azure DevOps</span></div></div>
     </div>
     <div class="rk-cta">
       <a href="mailto:venkatanksykam@gmail.com?subject=Senior%20Data%20Engineer%20opportunity" class="btn btn-dark">Email me <svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg></a>
@@ -1574,6 +1594,13 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
     </dialog>
 <button type="button" class="vid-proxy" data-video="" hidden></button>
 </main>
+
+<section class="t-band" aria-label="Get in touch">
+  <a href="mailto:venkatanksykam@gmail.com?subject=Senior%20Data%20Engineer%20opportunity" class="t-band-row">
+    <div class="t-band-track"><span>Let's build your next data platform</span><span class="o">Email me</span><span>Let's build your next data platform</span><span class="o">Email me</span><span>Let's build your next data platform</span><span class="o">Email me</span><span>Let's build your next data platform</span><span class="o">Email me</span></div>
+  </a>
+  <div class="t-band-row t-band-rev" aria-hidden="true"><div class="t-band-track"><span class="o">Lakehouse</span><span>Streaming</span><span class="o">Migrations</span><span>Governance</span><span class="o">Lakehouse</span><span>Streaming</span><span class="o">Migrations</span><span>Governance</span><span class="o">Lakehouse</span><span>Streaming</span><span class="o">Migrations</span><span>Governance</span><span class="o">Lakehouse</span><span>Streaming</span><span class="o">Migrations</span><span>Governance</span></div></div>
+</section>
 
 <footer class="t-foot">
   <div class="wrap">
