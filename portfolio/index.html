@@ -1245,7 +1245,7 @@ footer.t-foot{background:transparent!important;color:var(--ink);border:0}
 .hero .stat p{font-size:13.5px}
 .hero{padding-bottom:10px!important}
 /* floating extras: just the chat button */
-.bitsy,.ask-chips,.bitsy-bubble{display:none!important}
+
 /* calmer cards */
 .t-sec{padding:96px 0 0}
 #services{padding-top:72px}
@@ -1938,7 +1938,7 @@ if ('IntersectionObserver' in window) {
   /* Bitsy hops between "steps": headings, cards and text blocks on the page.
      It rides on its current step while you scroll and jumps to the next one,
      faster the faster you scroll. With nothing to stand on it waits on the floor. */
-  const STEP_SEL = 'main h1, main h2, main h3, .stat, .ci, .feature, .case, .proj, .commit, .cred, .tile, .prompt, main details, .glance';
+  const STEP_SEL = 'main h1, main h2, main h3, .stat, .t-svc-card, .t-sk, .t-work, .t-plan, .t-step, .t-slide, main details';
   const H = 63, HEADER = 64;
   let steps = [];
   const collect = () => { steps = [...document.querySelectorAll(STEP_SEL)].filter(n => !n.closest('.ask-panel, .bitsy, .hero-visual')); };
