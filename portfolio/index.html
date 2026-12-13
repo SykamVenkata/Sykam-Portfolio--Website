@@ -1806,7 +1806,7 @@ a.t-band-row:hover .o{filter:saturate(1.3)}
       <div class="etl-card"><svg class="etl-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg><div class="etl-yr"><span class="yr-link" style="--c:#AE3EC9">2015</span> – <span class="yr-link" style="--c:#F08C00">2017</span></div><h3>M.Tech Computer Science &amp; Engineering</h3><div class="etl-org">Lovely Professional University · India</div></div>
       <div class="etl-gap"><span>Building data platforms<small>5 yrs</small></span></div>
       <div class="etl-card"><svg class="etl-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg><div class="etl-yr"><span class="yr-link" style="--c:#7048E8">2023</span> – <span class="yr-link" style="--c:#D6336C">2024</span></div><h3>M.S. Computer Science</h3><div class="etl-org">Texas A&amp;M University&#8209;Kingsville · TX</div><div class="etl-chips"><span>Dean's Merit Scholarship</span><span>Thesis: ABCD4</span><span>Teaching Assistant</span></div></div>
-      <div class="etl-gap etl-now"><span>Senior Data Engineer<small>Now</small></span></div>
+      <div class="etl-gap etl-now"><span>Senior Data Engineer<small id="etl-now-yrs" data-since="2025-01">2 yrs &amp; counting</small></span></div>
     </div>
     <div class="t-acc reveal">
       <details><summary>IEEE publication · ICCSC 2024</summary><div class="t-acc-b"><p>AVTAR Cyber Shield: A Comprehensive Framework for Machine Learning&#8209;Enhanced Cybersecurity in Cyber&#8209;Physical Environment. <a href="https://ieeexplore.ieee.org/document/10616984/" target="_blank" rel="noopener">View on IEEE Xplore →</a></p></div></details>
@@ -2789,5 +2789,6 @@ if ('IntersectionObserver' in window) {
   go(0);
 })();
 </script>
+<script>(function(){var el=document.getElementById("etl-now-yrs");if(!el)return;var p=el.dataset.since.split("-"),d=new Date();var m=(d.getFullYear()-+p[0])*12+(d.getMonth()-(+p[1]-1));var y=Math.max(1,Math.floor((m+1)/12));el.textContent=y+(y===1?" yr":" yrs")+" & counting";})();</script>
 </body>
 </html>
