@@ -1399,6 +1399,58 @@ a.t-band-row:hover .o{filter:saturate(1.3)}
 
 .lab-svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -6px}
 @media (max-width:860px){.lab-svg{min-width:760px}}
+/* ===== How I Work: 3D neon data flow theme ===== */
+.lab.lab3d{background:radial-gradient(60% 55% at 12% 0%,rgba(34,211,238,.20),transparent 60%),radial-gradient(55% 60% at 100% 100%,rgba(168,85,247,.24),transparent 62%),linear-gradient(180deg,#081226,#050a18);border-color:#1b2b4d;box-shadow:0 50px 90px -50px rgba(8,20,60,.9);color:#dbe7ff}
+.lab.lab3d::before{background-image:radial-gradient(rgba(96,165,250,.16) 1px,transparent 1px)}
+.lab.lab3d::after{background:conic-gradient(from var(--ang,0deg),transparent 0 70%,#22d3ee 78%,#3b82f6 84%,#a855f7 90%,transparent 96%)}
+.lab3d .lab-glow{background:radial-gradient(circle,rgba(34,211,238,.16),transparent 65%)}
+.lab3d .lab-live{color:#7dd3fc}
+.lab3d .lab-ctrl button{background:rgba(15,30,60,.85);border-color:#25406e;color:#e2ecff}
+.lab3d .lab-ctrl button:hover{border-color:#22d3ee;box-shadow:0 0 18px -4px rgba(34,211,238,.7)}
+.lab3d .lab-bad{background:linear-gradient(#0c1a36,#0c1a36) padding-box,linear-gradient(90deg,#22d3ee,#a855f7) border-box!important}
+.lab3d .lab-svgwrap{perspective:1300px}
+.lab3d .lab-svg{transform:rotateX(16deg);transform-origin:50% 100%;margin-top:22px}
+.lab3d .l3-floor{opacity:.9}
+.lab3d .l3-pads ellipse{fill:url(#l3pad);animation:l3pad 3.2s ease-in-out infinite}
+.lab3d .l3-pads ellipse:nth-child(2){animation-delay:.4s}.lab3d .l3-pads ellipse:nth-child(3){animation-delay:.8s}.lab3d .l3-pads ellipse:nth-child(4){animation-delay:1.2s}.lab3d .l3-pads ellipse:nth-child(5){animation-delay:1.6s}
+@keyframes l3pad{50%{opacity:.55}}
+.lab3d .lab-path{stroke:#12254a;stroke-width:12}
+.lab3d .lab-path.q{stroke:#3a1430}
+.lab3d .lab-flow{stroke:url(#l3edge);stroke-width:3;filter:url(#l3glow);opacity:1}
+.lab3d .lab-node rect.l3-depth{fill:#060d1e!important;stroke:#1d3460!important;stroke-width:1;stroke-dasharray:none!important;filter:none!important;animation:none!important}
+.lab3d .lab-node.q rect.l3-depth{fill:#1a0610!important;stroke:#4a1a2a!important}
+.lab3d .lab-node rect:not(.l3-depth){fill:url(#l3face);stroke:#2a4a80;stroke-width:1.5}
+.lab3d .lab-node text{fill:#f1f6ff}
+.lab3d .lab-node text.s{fill:#8fa8d6}
+.lab3d .lab-node text.n{fill:#22d3ee}
+.lab3d .lab-node.src rect:not(.l3-depth),.lab3d .lab-node.serve rect:not(.l3-depth){fill:#0d1d3a;stroke:#2f5aa0;stroke-dasharray:5 4}
+.lab3d .lab-node[tabindex]:hover rect:not(.l3-depth),.lab3d .lab-node[tabindex]:focus-visible rect:not(.l3-depth){stroke:#22d3ee}
+.lab3d .lab-node.on rect:not(.l3-depth){stroke:url(#l3edge);stroke-width:2.5;filter:drop-shadow(0 0 12px rgba(34,211,238,.55))}
+.lab3d .lab-node.hit rect:not(.l3-depth){animation:l3hit .5s ease}
+@keyframes l3hit{40%{fill:#1c3d72}}
+.lab3d .lab-node.q.hit rect:not(.l3-depth){animation:l3hitq .6s ease}
+@keyframes l3hitq{40%{fill:#4a1028;stroke:#ef4444}}
+.lab3d .l3-ring ellipse{fill:none;stroke:#22d3ee;stroke-width:2.5;filter:url(#l3glow);opacity:.9}
+.lab3d .l3-ring ellipse.b{stroke:#a855f7;stroke-width:1.5;stroke-dasharray:14 10;animation:l3ring 2.4s linear infinite}
+.lab3d .l3-ring.out ellipse.b{animation-direction:reverse}
+@keyframes l3ring{to{stroke-dashoffset:-48}}
+.lab3d .l3-contract .t{font:700 11px var(--mono);letter-spacing:.16em;fill:#7dd3fc;text-anchor:middle}
+.lab3d .l3-contract .c{font:600 11.5px var(--mono);fill:#a7f3d0;text-anchor:middle;white-space:pre}
+.lab3d .lab-stats div{background:rgba(12,26,54,.8);border-color:#1e3561}
+.lab3d .lab-stats b{color:#f1f6ff}
+.lab3d .lab-stats .ls-q{color:#f87171}
+.lab3d .lab-stats .ls-rate{background:linear-gradient(90deg,#22d3ee,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lab3d .lab-stats span{color:#8fa8d6}
+.lab3d .lab-tabs{background:rgba(12,26,54,.9)}
+.lab3d .lab-tabs button{color:#9fb5dc}
+.lab3d .lab-tabs button[aria-selected="true"]{background:#16305c;color:#fff;box-shadow:0 0 16px -6px rgba(34,211,238,.8)}
+.lab3d .lp-h{color:#f1f6ff}
+.lab3d .lp-p{color:#a9bbdb}
+.lab3d .lp-chips span{background:rgba(34,211,238,.12);color:#7dd3fc;border:1px solid rgba(34,211,238,.25)}
+.lab3d .lp-term{background:#040914;border:1px solid #1b2b4d}
+.lab3d .lp-bar{background:#0a142a}
+@media (max-width:860px){.lab3d .lab-svg{transform:none;margin-top:14px}}
+@media (prefers-reduced-motion:reduce){.lab3d .l3-pads ellipse,.lab3d .l3-ring ellipse.b{animation:none}}
 /* ===== Experience: circular 3D carousel ===== */
 .cf{position:relative;margin-top:40px;border-radius:32px;overflow:hidden;padding:56px 0 64px;min-height:640px;isolation:isolate}
 .cf-bg{position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg at 50% 50%,#ffb36b,#ff6f91,#a855f7,#6d28d9,#ff8a3d,#ffd36b,#ffb36b);filter:blur(60px) saturate(1.1);opacity:.55;animation:cfspin 28s linear infinite}
@@ -1731,7 +1783,7 @@ a.t-band-row:hover .o{filter:saturate(1.3)}
   <div class="wrap">
     <h2 class="t-title reveal">How I Work</h2>
     <p class="t-sub reveal">Every record earns its way into Gold. Watch it happen, inject a bad record, or tap a stage.</p>
-    <div class="lab reveal" aria-label="Interactive Medallion pipeline">
+    <div class="lab lab3d reveal" aria-label="Interactive Medallion pipeline">
       <div class="lab-glow" aria-hidden="true"></div>
       <div class="lab-top">
         <span class="lab-live"><i></i>Live pipeline · simulated</span>
@@ -1743,18 +1795,18 @@ a.t-band-row:hover .o{filter:saturate(1.3)}
       <div class="lab-svgwrap"><svg class="lab-svg" viewBox="0 0 1000 300" role="img" aria-label="Records flow from sources into Bronze, through Silver quality checks, failing rows go to Quarantine, the rest publish to Gold and serve Power BI and AI">
         <defs>
           <linearGradient id="labg" x1="0" x2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset=".55" stop-color="#ff5a7a"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
-          <filter id="labblur"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="labblur"><feGaussianBlur stdDeviation="6"/></filter><filter id="l3glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="l3edge" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".6" stop-color="#3b82f6"/><stop offset="1" stop-color="#a855f7"/></linearGradient><linearGradient id="l3face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132a4f"/><stop offset="1" stop-color="#0b1730"/></linearGradient><radialGradient id="l3pad"><stop offset="0" stop-color="#22d3ee" stop-opacity=".55"/><stop offset=".6" stop-color="#3b82f6" stop-opacity=".18"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient><pattern id="l3grid" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="skewX(-32)"><path d="M36 0H0V36" fill="none" stroke="#22d3ee" stroke-opacity=".10" stroke-width="1"/></pattern>
         </defs>
-        <path id="lab-main" class="lab-path" d="M90 120 H300 H520 H740 H910"/>
+        <rect class="l3-floor" x="-40" y="150" width="1080" height="160" fill="url(#l3grid)"/><g class="l3-pads" aria-hidden="true"><ellipse cx="90" cy="176" rx="74" ry="14"/><ellipse cx="300" cy="186" rx="88" ry="16"/><ellipse cx="520" cy="186" rx="88" ry="16"/><ellipse cx="740" cy="186" rx="88" ry="16"/><ellipse cx="915" cy="176" rx="80" ry="14"/></g><path id="lab-main" class="lab-path" d="M90 120 H300 H520 H740 H910"/>
         <path id="lab-q" class="lab-path q" d="M520 120 C520 200 520 200 520 232"/>
         <path class="lab-flow" d="M90 120 H910"/>
-        <g class="lab-pk"></g>
-        <g class="lab-node src" data-k="src" transform="translate(40 80)"><rect width="100" height="80" rx="18"/><text x="50" y="36">Sources</text><text class="s" x="50" y="56">APIs · CDC · IoT</text></g>
-        <g class="lab-node" data-k="bronze" tabindex="0" role="button" aria-label="Bronze stage" transform="translate(240 70)"><rect width="120" height="100" rx="20"/><circle class="dot" cx="24" cy="24" r="7" fill="#c47a3c"/><text x="60" y="54">Bronze</text><text class="s" x="60" y="74">land it raw</text><text class="n" x="60" y="92">0</text></g>
-        <g class="lab-node" data-k="silver" tabindex="0" role="button" aria-label="Silver stage" transform="translate(460 70)"><rect width="120" height="100" rx="20"/><circle class="dot" cx="24" cy="24" r="7" fill="#94a3b8"/><text x="60" y="54">Silver</text><text class="s" x="60" y="74">check it hard</text><text class="n" x="60" y="92">0</text></g>
-        <g class="lab-node" data-k="gold" tabindex="0" role="button" aria-label="Gold stage" transform="translate(680 70)"><rect width="120" height="100" rx="20"/><circle class="dot" cx="24" cy="24" r="7" fill="#eab308"/><text x="60" y="54">Gold</text><text class="s" x="60" y="74">reconciled, certified</text><text class="n" x="60" y="92">0</text></g>
-        <g class="lab-node serve" data-k="serve" transform="translate(860 80)"><rect width="110" height="80" rx="18"/><text x="55" y="36">Power BI · AI</text><text class="s" x="55" y="56">one answer</text></g>
-        <g class="lab-node q" data-k="quarantine" tabindex="0" role="button" aria-label="Quarantine stage" transform="translate(445 228)"><rect width="150" height="60" rx="16"/><circle class="dot" cx="22" cy="30" r="6" fill="#ef4444"/><text x="84" y="28">Quarantine</text><text class="n" x="84" y="47">0</text></g>
+        <g class="l3-ring" aria-hidden="true"><ellipse cx="430" cy="120" rx="11" ry="44"/><ellipse class="b" cx="430" cy="120" rx="11" ry="44"/></g><g class="lab-pk"></g><g class="l3-ring out" aria-hidden="true"><ellipse cx="612" cy="120" rx="11" ry="44"/><ellipse class="b" cx="612" cy="120" rx="11" ry="44"/></g><g class="l3-contract" aria-hidden="true"><text class="t" x="520" y="30">DATA CONTRACT GATE</text><text class="c" x="520" y="52">schema ✓   quality ✓   SLA ✓</text></g>
+        <g class="lab-node src" data-k="src" transform="translate(40 80)"><rect class="l3-depth" x="7" y="9" width="100" height="80" rx="18"/><rect width="100" height="80" rx="18"/><text x="50" y="36">Sources</text><text class="s" x="50" y="56">APIs · CDC · IoT</text></g>
+        <g class="lab-node" data-k="bronze" tabindex="0" role="button" aria-label="Bronze stage" transform="translate(240 70)"><rect class="l3-depth" x="7" y="9" width="120" height="100" rx="20"/><rect width="120" height="100" rx="20"/><circle class="dot" cx="24" cy="24" r="7" fill="#c47a3c"/><text x="60" y="54">Bronze</text><text class="s" x="60" y="74">land it raw</text><text class="n" x="60" y="92">0</text></g>
+        <g class="lab-node" data-k="silver" tabindex="0" role="button" aria-label="Silver stage" transform="translate(460 70)"><rect class="l3-depth" x="7" y="9" width="120" height="100" rx="20"/><rect width="120" height="100" rx="20"/><circle class="dot" cx="24" cy="24" r="7" fill="#94a3b8"/><text x="60" y="54">Silver</text><text class="s" x="60" y="74">check it hard</text><text class="n" x="60" y="92">0</text></g>
+        <g class="lab-node" data-k="gold" tabindex="0" role="button" aria-label="Gold stage" transform="translate(680 70)"><rect class="l3-depth" x="7" y="9" width="120" height="100" rx="20"/><rect width="120" height="100" rx="20"/><circle class="dot" cx="24" cy="24" r="7" fill="#eab308"/><text x="60" y="54">Gold</text><text class="s" x="60" y="74">reconciled, certified</text><text class="n" x="60" y="92">0</text></g>
+        <g class="lab-node serve" data-k="serve" transform="translate(860 80)"><rect class="l3-depth" x="7" y="9" width="110" height="80" rx="18"/><rect width="110" height="80" rx="18"/><text x="55" y="36">Power BI · AI</text><text class="s" x="55" y="56">one answer</text></g>
+        <g class="lab-node q" data-k="quarantine" tabindex="0" role="button" aria-label="Quarantine stage" transform="translate(445 228)"><rect class="l3-depth" x="7" y="9" width="150" height="60" rx="16"/><rect width="150" height="60" rx="16"/><circle class="dot" cx="22" cy="30" r="6" fill="#ef4444"/><text x="84" y="28">Quarantine</text><text class="n" x="84" y="47">0</text></g>
               </svg></div>
       <div class="lab-stats">
         <div><b class="ls-in">0</b><span>records landed</span></div>
@@ -2748,7 +2800,7 @@ if ('IntersectionObserver' in window) {
   function bump(k){cnt[k]++;var n=node(k);n.querySelector('.n').textContent=cnt[k].toLocaleString();n.classList.remove('hit');void n.getBBox();n.classList.add('hit')}
   function upd(){stat('.ls-in',st.in);stat('.ls-ok',st.ok);stat('.ls-q',st.q);lab.querySelector('.ls-rate').textContent='100%'}
   var NS='http://www.w3.org/2000/svg',pk=[],playing=!reduce,visible=false,last=0,spawnT=0,forceBad=0;
-  function spawn(bad){var c=document.createElementNS(NS,'circle');c.setAttribute('r',bad?7:6);c.setAttribute('fill',bad?'#ef4444':'url(#labg)');if(!bad)c.setAttribute('fill',['#ff8a3d','#ff5a7a','#a855f7'][Math.floor(Math.random()*3)]);
+  function spawn(bad){var c=document.createElementNS(NS,'circle');c.setAttribute('r',bad?7:6);c.setAttribute('fill',bad?'#ef4444':'url(#labg)');if(!bad)c.setAttribute('fill',lab.classList.contains('lab3d')?['#22d3ee','#60a5fa','#c084fc'][Math.floor(Math.random()*3)]:['#ff8a3d','#ff5a7a','#a855f7'][Math.floor(Math.random()*3)]);if(lab.classList.contains('lab3d'))c.setAttribute('filter','url(#l3glow)');
     pkG.appendChild(c);pk.push({el:c,d:0,bad:bad,q:false,qd:0,v:.16+Math.random()*.05,seen:{}})}
   function step(t){
     if(!last)last=t;var dt=Math.min(50,t-last);last=t;
